@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Principia Paradoxica — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   DESIGN TOKENS
+   Anchored values (gold, crimson, terracotta, navy, type) never
+   change. Surface, text, and derived heading/label tokens flip
+   between dark and light registers.
+   ============================================================ */
+:root {
+  /* — Brand anchors — */
+  --gold:        #c9a84c;
+  --gold-light:  #d4af37;
+  --gold-dark:   #8a6f1e;
+  --gold-muted:  #7a6840;
+  --crimson:     #8c1a22;
+  --crimson-hi:  #b02030;
+  --terracotta:  #c4622a;  /* confirmed: light-mode 'Principia' wordmark */
+  --navy:        #1c2845;  /* confirmed: light-mode 'PARADOXICA' wordmark */
+
+  /* — Dark mode surfaces — */
+  --bg:          #18181c;
+  --surface:     #222228;
+  --surface-hi:  #2a2a32;
+  --border:      #3a3a44;
+  --border-gold: #4a3f22;
+  --shadow-soft: rgba(0,0,0,0);
+  --shadow-md:   rgba(0,0,0,0);
+
+  /* — Dark mode text — */
+  --text:        #e8d9b0;
+  --text-dim:    #b0a080;
+  --muted:       #6a5e42;
+
+  /* — Dark mode derived (change with theme) — */
+  --heading:        #c9a84c;  /* dominant heading color */
+  --label:          #c9a84c;  /* section labels */
+  --card-title:     #c9a84c;
+  --specimen:       #c9a84c;  /* display type specimen */
+  --wt-bold:        #c9a84c;  /* weight-ladder 700 */
+  --wt-black:       #c9a84c;  /* weight-ladder 900 */
+  --badge-gold-fg:  #c9a84c;
+  --btn-sec-fg:     #c9a84c;
+  --btn-sec-bg:     transparent;
+  --wm-fg:          #c9a84c;
+  --wm-lo:          #6a5e42;
+  --brand-1:        #c9a84c;  /* Principia */
+  --brand-2:        #c9a84c;  /* Paradoxica */
+  --tile-name:      #c9a84c;
+
+  /* — Typography — */
+  --f-display:   'Cinzel', 'Trajan Pro', Georgia, serif;
+  --f-bold:      'Cinzel Decorative', 'Cinzel', serif;
+  --f-editorial: 'Cormorant Garamond', 'EB Garamond', serif;
+  --f-ui:        'Inter', system-ui, sans-serif;
+  --f-mono:      'JetBrains Mono', 'Courier New', monospace;
+}
+
+[data-theme="light"] {
+  --bg:          #f4f1e8;
+  --surface:     #ede9dc;
+  --surface-hi:  #e6e0d0;
+  --border:      #d4ccb8;
+  --border-gold: rgba(201,168,76,0.45);
+  --shadow-soft: rgba(31,31,35,0.07);
+  --shadow-md:   rgba(31,31,35,0.13);
+
+  --text:        #1f1f23;
+  --text-dim:    #4a4540;
+  --muted:       #8a7e68;
+
+  --heading:        #1f1f23;
+  --label:          #8a6f1e;   /* dark gold — legible on ivory */
+  --card-title:     #1f1f23;
+  --specimen:       #1f1f23;
+  --wt-bold:        #1c2845;   /* navy at 700 */
+  --wt-black:       #c4622a;   /* terracotta at 900 */
+  --badge-gold-fg:  #8a6f1e;   /* ~4.3:1 on ivory */
+  --btn-sec-fg:     #1f1f23;
+  --btn-sec-bg:     #f4f1e8;
+  --wm-fg:          #1f1f23;
+  --wm-lo:          #8a7e68;
+  --brand-1:        #c4622a;   /* confirmed terracotta */
+  --brand-2:        #1c2845;   /* confirmed navy */
+  --tile-name:      #1f1f23;
+}
+
+/* ============================================================
+   TRANSITION
+   Applied transiently during theme switch. Avoids the
+   performance cost of transitioning every element all the time.
+   ============================================================ */
+.is-transitioning,
+.is-transitioning *,
+.is-transitioning *::before,
+.is-transitioning *::after {
+  transition:
+    background-color 0.28s ease,
+    border-color     0.25s ease,
+    color            0.22s ease,
+    box-shadow       0.28s ease,
+    opacity          0.32s ease !important;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Background patterns — cross-fade on theme switch */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg,  rgba(201,168,76,0.022) 0, rgba(201,168,76,0.022) 1px, transparent 1px, transparent 28px),
+    repeating-linear-gradient(-45deg, rgba(201,168,76,0.022) 0, rgba(201,168,76,0.022) 1px, transparent 1px, transparent 28px);
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(201,168,76,0.13) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme="light"] body::before { opacity: 0; }
+[data-theme="light"] body::after  { opacity: 1; }
+
+/* Mode-conditional content */
+.dark-only { display: revert; }
+.light-only { display: none; }
+[data-theme="light"] .dark-only  { display: none; }
+[data-theme="light"] .light-only { display: revert; }
+
+/* ============================================================
+   STICKY NAV
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-mark { display: block; flex-shrink: 0; }
+.nav-name {
+  font-family: var(--f-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--heading);
+}
+.nav-name .sep {
+  color: var(--muted);
+  font-weight: 400;
+  padding: 0 6px;
+}
+.nav-name .sub {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+/* Toggle pill */
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 2px;
+  gap: 0;
+  background: var(--bg);
+  user-select: none;
+}
+.mode-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.mode-opt {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 16px;
+  color: var(--muted);
+}
+.mode-opt.active {
+  background: var(--gold);
+  color: #111;
+  font-weight: 600;
+}
+.mode-sep {
+  font-size: 10px;
+  color: var(--border);
+  padding: 0 2px;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 48px 80px;
+}
+
+section { margin-bottom: 80px; }
+
+.section-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--label);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 80px;
+  gap: 40px;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.brand-name {
+  font-family: var(--f-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.brand-name .p1 { color: var(--brand-1); }
+.brand-name .p2 { color: var(--brand-2); }
+.brand-sub {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.20em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+.header-meta {
+  text-align: right;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 2;
+}
+.header-meta .tagline {
+  font-family: var(--f-editorial);
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  display: block;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   SWATCHES
+   ============================================================ */
+.color-grid   { display: grid; gap: 14px; }
+.grid-3       { grid-template-columns: repeat(3, 1fr); }
+.grid-6       { grid-template-columns: repeat(6, 1fr); }
+
+.swatch {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px var(--shadow-soft);
+}
+.swatch-fill { height: 72px; }
+.swatch-meta { padding: 12px 14px; background: var(--surface); }
+.swatch-tier {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 3px;
+}
+.swatch-hex {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 5px;
+}
+.swatch-use {
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.45;
+  display: block;
+}
+.tag {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 2px;
+  padding: 1px 6px;
+  margin-top: 5px;
+}
+.tag-c { color: var(--gold-dark);  background: rgba(201,168,76,0.10); border: 1px solid rgba(201,168,76,0.30); }
+.tag-i { color: var(--muted);      background: var(--surface-hi);     border: 1px solid var(--border); }
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.type-samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.type-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 6px var(--shadow-soft);
+}
+.specimen-display {
+  font-family: var(--f-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--specimen);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.specimen-editorial {
+  font-family: var(--f-editorial);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+.specimen-ui {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.type-name {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--label);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+.type-note {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+.weight-ladder {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 6px var(--shadow-soft);
+}
+.weight-ladder-title {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.weight-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.weight-row:last-child { border-bottom: none; }
+.weight-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  width: 90px;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.weight-sample {
+  font-family: var(--f-display);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   MOTIFS
+   ============================================================ */
+.motifs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.motif-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 6px var(--shadow-soft);
+}
+.motif-icon {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.motif-name {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--card-title);
+  text-transform: uppercase;
+}
+.motif-desc { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+.comp-group { margin-bottom: 28px; }
+.comp-group-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.comp-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-primary  { background: var(--gold);    color: #111; box-shadow: 0 1px 4px rgba(201,168,76,0.30); }
+.btn-secondary { background: var(--btn-sec-bg); border: 1.5px solid var(--gold); color: var(--btn-sec-fg); }
+.btn-crimson  { background: var(--crimson); color: var(--bg); box-shadow: 0 1px 4px rgba(140,26,34,0.25); }
+.btn-ghost    { background: transparent;    border: 1.5px solid var(--border); color: var(--text-dim); }
+
+.badge {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.badge-gold    { background: rgba(201,168,76,0.13); color: var(--badge-gold-fg);  border: 1px solid rgba(201,168,76,0.32); }
+.badge-crimson { background: rgba(140,26,34,0.12);  color: #c87080;               border: 1px solid rgba(140,26,34,0.30); }
+.badge-muted   { background: var(--surface-hi);     color: var(--text-dim);       border: 1px solid var(--border); }
+.badge-terra   { background: rgba(196,98,42,0.10);  color: var(--terracotta);     border: 1px solid rgba(196,98,42,0.28); }
+
+[data-theme="light"] .badge-crimson { color: var(--crimson); }
+
+.cards-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+.card-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 2px 8px var(--shadow-soft);
+}
+.card-demo-accented {
+  border-top: 2px solid var(--gold);
+  border-color: var(--border-gold);
+  border-top-color: var(--gold);
+}
+.card-title {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--card-title);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dark), transparent);
+  opacity: 0.5;
+  margin-bottom: 10px;
+}
+.card-body { font-size: 12px; color: var(--text-dim); line-height: 1.65; }
+
+/* ============================================================
+   CONTRAST TABLE
+   ============================================================ */
+.contrast-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--f-mono);
+  font-size: 11px;
+}
+.contrast-table th {
+  text-align: left;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-bottom: 2px solid var(--border);
+  background: var(--surface);
+}
+.contrast-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  vertical-align: middle;
+  background: var(--surface);
+}
+.contrast-table tr:last-child td { border-bottom: none; }
+.swatch-dot {
+  width: 13px; height: 13px;
+  border-radius: 3px;
+  display: inline-block;
+  vertical-align: middle;
+  border: 1px solid var(--border);
+  margin-right: 7px;
+}
+.pass-aaa { color: #2a9b50; font-weight: 600; }
+.pass-aa  { color: #5a8a20; }
+.fail     { color: var(--crimson); font-weight: 600; }
+[data-theme="light"] .fail { color: #b02030; }
+.accent-label { color: var(--gold-dark); font-weight: 600; }
+
+/* ============================================================
+   WORDMARKS
+   ============================================================ */
+.wordmarks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.wm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  gap: 8px;
+  box-shadow: 0 2px 6px var(--shadow-soft);
+}
+.wm-lockup { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wm-name {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--wm-fg);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.wm-name .lo  { font-weight: 400; color: var(--wm-lo); }
+.wm-name .cr  { color: var(--crimson-hi); font-weight: 800; }
+[data-theme="light"] .wm-name .cr { color: var(--crimson); }
+.wm-tag   { font-size: 11px; color: var(--text-dim); line-height: 1.5; flex: 1; }
+.wm-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Lockup 2: terracotta+navy in light, gold split in dark */
+.wm-split-dark  { display: flex; }
+.wm-split-light { display: none; }
+[data-theme="light"] .wm-split-dark  { display: none; }
+[data-theme="light"] .wm-split-light { display: flex; }
+
+/* ============================================================
+   BRAND FAMILY
+   ============================================================ */
+.brand-family-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+.brand-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 2px 8px var(--shadow-soft);
+}
+.brand-tile-rule {
+  height: 2px;
+  width: 40px;
+  background: var(--gold);
+  border-radius: 1px;
+  margin-bottom: 14px;
+}
+.brand-tile-name {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--tile-name);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.brand-tile-role {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.brand-tile-desc { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+.brand-tile-contact {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  line-height: 1.9;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .wrapper { padding: 40px 24px 60px; }
+  .nav { padding: 0 24px; }
+  .grid-6, .motifs-grid, .type-samples, .wordmarks-grid, .brand-family-grid { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .grid-6, .motifs-grid, .type-samples, .wordmarks-grid, .brand-family-grid { grid-template-columns: 1fr; }
+  .nav-name .sub, .nav-name .sep { display: none; }
+  .header { flex-direction: column; }
+  .header-meta { text-align: left; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     STICKY NAV
+     ═══════════════════════════════════════════════════ -->
+<nav class="nav" role="banner">
+  <div class="nav-brand">
+    <!-- PP mark — tiny nav size -->
+    <svg class="nav-mark" width="28" height="14" viewBox="0 0 120 57" fill="none" aria-hidden="true">
+      <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+      <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+      <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+      <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-name">
+      Principia Paradoxica
+      <span class="sep">·</span>
+      <span class="sub">Design System</span>
+    </span>
+  </div>
+
+  <!-- Discrete pill toggle -->
+  <div class="mode-toggle" id="modeToggle" role="switch" aria-label="Toggle colour mode" tabindex="0">
+    <span class="mode-opt active" id="optDark">Dark</span>
+    <span class="mode-sep">·</span>
+    <span class="mode-opt" id="optLight">Light</span>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════
+     MAIN CONTENT
+     ═══════════════════════════════════════════════════ -->
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-brand">
+      <svg width="100" height="48" viewBox="0 0 120 57" fill="none" aria-label="Principia Paradoxica mark">
+        <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <!-- p1/p2 flip between gold (dark) and terracotta/navy (light) via CSS vars -->
+        <div class="brand-name">
+          <span class="p1">Principia&thinsp;</span><span class="p2">Paradoxica</span>
+        </div>
+        <div class="brand-sub">Paradox Foundry</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      Design System v1 · 2026-04-20<br/>
+      Dark &amp; Light modes<br/>
+      <span class="tagline">Creating Reality from the Unbelievable</span>
+    </div>
+  </header>
+
+
+  <!-- ── COLOR HIERARCHY ── -->
+  <section>
+    <div class="section-label">Color Hierarchy</div>
+    <div class="color-grid grid-3">
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:var(--bg); border-bottom:1px solid var(--border);"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:var(--text)">Background</span>
+          <span class="swatch-hex dark-only">#18181c · Deep Void</span>
+          <span class="swatch-hex light-only">#f4f1e8 · Warm Ivory</span>
+          <span class="swatch-use dark-only">Near-black, warm charcoal undertone. The stage for gold.</span>
+          <span class="swatch-use light-only">Warm ivory — not pure white. Maintains affinity with the gold palette.</span>
+          <span class="tag tag-i">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#c9a84c"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#8a6f1e">Primary Gold</span>
+          <span class="swatch-hex">#c9a84c</span>
+          <span class="swatch-use dark-only">Logos, wordmarks, headings, key actions. Dominant brand signal.</span>
+          <span class="swatch-use light-only">Accent only on ivory — marks, borders, labels. Not for body text (2.3:1 contrast).</span>
+          <span class="tag tag-c">confirmed · all modes</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#8c1a22"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#d06070">Crimson Accent</span>
+          <span class="swatch-hex">#8c1a22</span>
+          <span class="swatch-use">Split mark, ribbons, editorial emphasis. ~9.5:1 on ivory — unchanged across modes.</span>
+          <span class="tag tag-c">confirmed · all modes</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── EXTENDED PALETTE ── -->
+  <section>
+    <div class="section-label">Extended Palette</div>
+    <div class="color-grid grid-6">
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#c4622a"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#c4622a; font-size:11px">Terracotta</span>
+          <span class="swatch-hex">#c4622a</span>
+          <span class="tag tag-c">confirmed · light ref</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#1c2845"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#4a6aa0; font-size:11px">Navy</span>
+          <span class="swatch-hex">#1c2845</span>
+          <span class="tag tag-c">confirmed · light ref</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#8a6f1e"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#b8962e; font-size:11px">Gold Dark</span>
+          <span class="swatch-hex">#8a6f1e</span>
+          <span class="swatch-use" style="font-size:10px">Text-legible gold (~4.3:1 on ivory)</span>
+          <span class="tag tag-i">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:var(--surface); border-bottom:1px solid var(--border);"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:var(--muted); font-size:11px">Surface</span>
+          <span class="swatch-hex dark-only">#222228</span>
+          <span class="swatch-hex light-only">#ede9dc</span>
+          <span class="tag tag-i">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:var(--text); border-bottom:1px solid var(--border);"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:var(--muted); font-size:11px">Text</span>
+          <span class="swatch-hex dark-only">#e8d9b0 · Cream</span>
+          <span class="swatch-hex light-only">#1f1f23 · Charcoal</span>
+          <span class="tag tag-i">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:var(--border); border-bottom:1px solid var(--muted);"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:var(--muted); font-size:11px">Border</span>
+          <span class="swatch-hex dark-only">#3a3a44</span>
+          <span class="swatch-hex light-only">#d4ccb8</span>
+          <span class="tag tag-i">inferred</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── TYPOGRAPHY ── -->
+  <section>
+    <div class="section-label">Typography</div>
+    <div class="type-samples">
+
+      <div class="type-card">
+        <p class="specimen-display">PRINCIPIA<br/>PARADOXICA</p>
+        <div class="type-name">Cinzel · Display</div>
+        <div class="type-note">inferred — closest Google Fonts match for Roman-caps serif wordmark. Dark mode: gold. Light mode: charcoal (#1f1f23).</div>
+      </div>
+
+      <div class="type-card">
+        <p class="specimen-editorial">Creating Reality<br/>from the Unbelievable</p>
+        <div class="type-name">Cormorant Garamond · Editorial</div>
+        <div class="type-note">inferred — italic tagline. Confirmed from wax-seal hero (image 5). Light 300-italic weight, flowing letterforms.</div>
+      </div>
+
+      <div class="type-card">
+        <p class="specimen-ui">The Paradox Foundry produces work at the intersection of imagination and engineering. Each artefact is singular.</p>
+        <div class="type-name">Inter · UI / Body</div>
+        <div class="type-note">inferred — not visible in brand assets. Recommended neutral companion for digital contexts.</div>
+      </div>
+
+    </div>
+
+    <div class="weight-ladder">
+      <div class="weight-ladder-title">Cinzel · Weight Ladder</div>
+      <div class="weight-row">
+        <span class="weight-label">400 · Regular</span>
+        <span class="weight-sample" style="font-weight:400; color:var(--text-dim)">PARADOX FOUNDRY</span>
+      </div>
+      <div class="weight-row">
+        <span class="weight-label">600 · Semibold</span>
+        <span class="weight-sample" style="font-weight:600; color:var(--text)">PARADOX FOUNDRY</span>
+      </div>
+      <div class="weight-row">
+        <span class="weight-label">700 · Bold</span>
+        <span class="weight-sample" style="font-weight:700; color:var(--wt-bold)">PARADOX FOUNDRY</span>
+      </div>
+      <div class="weight-row">
+        <span class="weight-label">900 · Black</span>
+        <span class="weight-sample" style="font-weight:900; color:var(--wt-black); font-size:26px">PARADOX FOUNDRY</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── VISUAL MOTIFS ── -->
+  <section>
+    <div class="section-label">Visual Motifs</div>
+    <div class="motifs-grid">
+
+      <!-- 1. Infinity loop -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="110" height="52" viewBox="0 0 120 57" fill="none">
+            <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="motif-name">Infinity Loop Mark</div>
+        <div class="motif-desc">Core PP mark — lemniscate with concentric double-stroke paths. Left loop circular, right loop D-shaped. Gold accent on both surfaces. Confirmed.</div>
+      </div>
+
+      <!-- 2. Split-color mark -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="110" height="52" viewBox="0 0 120 57" fill="none">
+            <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#8c1a22" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#8c1a22" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="motif-name">Split-Color Mark</div>
+        <div class="motif-desc">Gold / Crimson split. Left half gold, right half crimson. Embodies duality. Both accents remain legible on dark and ivory surfaces. Confirmed (image 2).</div>
+      </div>
+
+      <!-- 3. Wax seal -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="62" height="62" viewBox="0 0 62 62" fill="none">
+            <ellipse cx="31" cy="30" rx="24" ry="22" stroke="#c9a84c" stroke-width="2" fill="rgba(139,26,34,0.10)"/>
+            <path d="M31 8 L33 4 L35 8" stroke="#c9a84c" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+            <path d="M31 52 L33 56 L35 52" stroke="#c9a84c" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+            <path d="M12 40 L4 52" stroke="#8c1a22" stroke-width="4" stroke-linecap="round"/>
+            <path d="M50 40 L58 52" stroke="#8c1a22" stroke-width="4" stroke-linecap="round"/>
+            <rect x="20" y="18" width="22" height="24" rx="1.5" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <line x1="31" y1="18" x2="31" y2="42" stroke="#c9a84c" stroke-width="1"/>
+            <path d="M22 25 L26 25 L26 30 L31 30" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.6"/>
+            <path d="M40 25 L36 25 L36 30 L31 30" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="motif-name">Wax Seal · Heraldic</div>
+        <div class="motif-desc">PP editorial mark — oval gold seal, crimson ribbon cross, impossible-geometry book. Signals permanent authority and the codex form. Confirmed (image 5).</div>
+      </div>
+
+      <!-- 4. Gear + Flask -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="44" height="60" viewBox="0 0 44 60" fill="none">
+            <circle cx="22" cy="44" r="13" stroke="#c9a84c" stroke-width="2.5" fill="none"/>
+            <circle cx="22" cy="44" r="6"  stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <rect x="20" y="27" width="4" height="6" rx="1.5" fill="#c9a84c"/>
+            <rect x="20" y="55" width="4" height="6" rx="1.5" fill="#c9a84c"/>
+            <rect x="33" y="40" width="6" height="4" rx="1.5" fill="#c9a84c"/>
+            <rect x="2"  y="40" width="6" height="4" rx="1.5" fill="#c9a84c"/>
+            <rect x="18" y="8"  width="8" height="3" rx="1" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <path d="M18 11 L18 22 L12 33" stroke="#c9a84c" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M26 11 L26 22 L32 33" stroke="#c9a84c" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M12 33 Q11 40 22 40 Q33 40 32 33" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <circle cx="20" cy="5" r="1.5" stroke="#c9a84c" stroke-width="1" fill="none"/>
+            <circle cx="24" cy="3" r="1"   stroke="#c9a84c" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="motif-name">Gear · Flask</div>
+        <div class="motif-desc">Paradox Foundry sub-mark. Gear + alchemical flask + hourglass — craft, alchemy, making impossible things real. Confirmed (images 3, 4).</div>
+      </div>
+
+      <!-- 5. Allover texture (mode-aware) -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <!-- Dark: diagonal hatch -->
+          <div class="dark-only" style="
+            width:110px; height:52px; border-radius:6px;
+            border:1px solid var(--border);
+            background-color:var(--bg);
+            background-image:
+              repeating-linear-gradient(45deg,  rgba(201,168,76,0.18) 0, rgba(201,168,76,0.18) 1px, transparent 1px, transparent 10px),
+              repeating-linear-gradient(-45deg, rgba(201,168,76,0.18) 0, rgba(201,168,76,0.18) 1px, transparent 1px, transparent 10px);
+          "></div>
+          <!-- Light: dot grid -->
+          <div class="light-only" style="
+            width:110px; height:52px; border-radius:6px;
+            border:1px solid var(--border);
+            background-color:var(--bg);
+            background-image: radial-gradient(circle, rgba(201,168,76,0.25) 1px, transparent 1px);
+            background-size: 12px 12px;
+          "></div>
+        </div>
+        <div class="motif-name">Background Texture</div>
+        <div class="motif-desc dark-only">Dark mode: diagonal gold hatch at low opacity. Branded surface depth without competing with content. Confirmed (images 3, 4).</div>
+        <div class="motif-desc light-only">Light mode: gold dot-grid — lower visual noise than the hatch on ivory. Same gold presence, quieter rhythm.</div>
+      </div>
+
+      <!-- 6. Metallic / flat treatment (mode-aware) -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <!-- Dark: metallic gradients -->
+          <div class="dark-only" style="display:flex; gap:8px;">
+            <div style="width:40px;height:40px;border-radius:5px;background:linear-gradient(135deg,#5a4a10 0%,#d4af37 40%,#f5e090 60%,#c9a84c 75%,#7a5e10 100%)"></div>
+            <div style="width:40px;height:40px;border-radius:5px;background:linear-gradient(135deg,#3a0810 0%,#b02030 40%,#e06070 60%,#8c1a22 75%,#3a0810 100%)"></div>
+            <div style="width:40px;height:40px;border-radius:5px;background:linear-gradient(135deg,#08080c 0%,#2a2a34 40%,#3a3a46 60%,#18181c 75%,#08080c 100%)"></div>
+          </div>
+          <!-- Light: flat colors -->
+          <div class="light-only" style="display:flex; gap:8px;">
+            <div style="width:40px;height:40px;border-radius:5px;background:#c9a84c;border:1px solid #d4ccb8"></div>
+            <div style="width:40px;height:40px;border-radius:5px;background:#8c1a22"></div>
+            <div style="width:40px;height:40px;border-radius:5px;background:#c4622a"></div>
+          </div>
+        </div>
+        <div class="motif-name">Colour Register</div>
+        <div class="motif-desc dark-only">Metallic-3D — gold, crimson, and black with gradient highlights and deep shadows. Confirmed (images 2, 3, 5).</div>
+        <div class="motif-desc light-only">Flat colour register — gold, crimson, terracotta as solid fills. Metallic gradients reserved for print/physical contexts.</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── COMPONENTS ── -->
+  <section>
+    <div class="section-label">Components</div>
+
+    <div class="comp-group">
+      <div class="comp-group-label">Buttons</div>
+      <div class="comp-row">
+        <button class="btn btn-primary">Primary Action</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-crimson">Crimson</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+    </div>
+
+    <div class="comp-group">
+      <div class="comp-group-label">Badges</div>
+      <div class="comp-row">
+        <span class="badge badge-gold">Confirmed</span>
+        <span class="badge badge-crimson">Accent</span>
+        <span class="badge badge-muted">Inferred</span>
+        <span class="badge badge-terra">Terracotta</span>
+        <span class="badge badge-gold">Principia Paradoxica</span>
+        <span class="badge badge-crimson">Paradox Foundry</span>
+      </div>
+    </div>
+
+    <div class="comp-group">
+      <div class="comp-group-label">Cards</div>
+      <div class="cards-row">
+        <div class="card-demo">
+          <div class="card-title">Standard Card</div>
+          <div class="card-divider"></div>
+          <div class="card-body">Surface container for grouping related content. In light mode, shadow replaces the implicit depth of a dark surface.</div>
+        </div>
+        <div class="card-demo card-demo-accented">
+          <div class="card-title">Accented Card</div>
+          <div class="card-divider"></div>
+          <div class="card-body">Gold top-border treatment. Primary accent remains gold in both modes. On ivory it reads as a warm structural highlight.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── CONTRAST REFERENCE ── -->
+  <section>
+    <div class="section-label">Contrast Reference</div>
+    <table class="contrast-table">
+      <thead>
+        <tr>
+          <th>Color</th>
+          <th>Hex</th>
+          <th>On <span class="dark-only">#18181c (dark)</span><span class="light-only">#f4f1e8 (ivory)</span></th>
+          <th>Ratio</th>
+          <th>Use</th>
+        </tr>
+      </thead>
+      <!-- Dark-mode rows -->
+      <tbody class="dark-only">
+        <tr>
+          <td><span class="swatch-dot" style="background:#e8d9b0"></span>Text Cream</td>
+          <td>#e8d9b0</td><td><span class="pass-aaa">✓ AAA</span></td><td>~12:1</td>
+          <td>All body and heading text in dark mode</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#c9a84c"></span>Gold</td>
+          <td>#c9a84c</td><td><span class="pass-aa">✓ AA</span></td><td>~5.8:1</td>
+          <td>Headings, labels, key UI text — primary text color in dark mode</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#8c1a22"></span>Crimson</td>
+          <td>#8c1a22</td><td><span class="pass-aa">≈ AA</span></td><td>~3.4:1</td>
+          <td>Accent on dark — use for large/bold text only; avoid small body copy</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#c4622a"></span>Terracotta</td>
+          <td>#c4622a</td><td><span class="pass-aa">✓ AA</span></td><td>~4.5:1</td>
+          <td>Display text on dark backgrounds at bold weight</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#b0a080"></span>Text Dim</td>
+          <td>#b0a080</td><td><span class="pass-aa">✓ AA</span></td><td>~6.5:1</td>
+          <td>Secondary body text, card descriptions</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#6a5e42"></span>Muted</td>
+          <td>#6a5e42</td><td><span class="fail">✗ AA</span></td><td>~2.8:1</td>
+          <td>Non-critical labels only — metadata, decorative copy</td>
+        </tr>
+      </tbody>
+      <!-- Light-mode rows -->
+      <tbody class="light-only">
+        <tr>
+          <td><span class="swatch-dot" style="background:#1f1f23"></span>Charcoal</td>
+          <td>#1f1f23</td><td><span class="pass-aaa">✓ AAA</span></td><td>~20:1</td>
+          <td>All body and heading text in light mode</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#1c2845"></span>Navy</td>
+          <td>#1c2845</td><td><span class="pass-aaa">✓ AAA</span></td><td>~14:1</td>
+          <td>Display headings — confirmed light-mode brand color</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#8c1a22"></span>Crimson</td>
+          <td>#8c1a22</td><td><span class="pass-aaa">✓ AAA</span></td><td>~9.5:1</td>
+          <td>Accent text, badge labels, buttons — strongest accent on ivory</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#c4622a"></span>Terracotta</td>
+          <td>#c4622a</td><td><span class="pass-aa">✓ AA</span></td><td>~4.8:1</td>
+          <td>Large/bold display text — confirmed light-mode brand color</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#8a6f1e"></span>Gold Dark</td>
+          <td>#8a6f1e</td><td><span class="pass-aa">≈ AA</span></td><td>~4.3:1</td>
+          <td>Badge text, section labels, outlined button text at ≥14px bold</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#c9a84c"></span>Gold</td>
+          <td>#c9a84c</td><td><span class="accent-label">Accent only</span></td><td>~2.3:1</td>
+          <td>Marks, borders, rules, decorative — NEVER body or heading text</td>
+        </tr>
+        <tr>
+          <td><span class="swatch-dot" style="background:#8a7e68"></span>Muted</td>
+          <td>#8a7e68</td><td><span class="fail">✗ AA</span></td><td>~3.2:1</td>
+          <td>Non-critical labels only — metadata, decorative text</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ── WORDMARKS / LOCKUPS ── -->
+  <section>
+    <div class="section-label">Wordmarks · Lockups</div>
+    <div class="wordmarks-grid">
+
+      <!-- 1. Mark + wordmark -->
+      <div class="wm-card">
+        <div class="wm-lockup">
+          <svg width="24" height="12" viewBox="0 0 120 57" fill="none">
+            <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="4" fill="none"/>
+            <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="4" fill="none"/>
+            <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="3" fill="none"/>
+            <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="3" fill="none"/>
+          </svg>
+          <span class="wm-name">PRINCIPIA PARADOXICA</span>
+        </div>
+        <p class="wm-tag">Mark + wordmark. Dark: gold text. Light: charcoal. Primary lockup for editorial and identity use.</p>
+        <span class="wm-label">Mark + Wordmark</span>
+      </div>
+
+      <!-- 2. Split-weight / split-color (mode-switches) -->
+      <div class="wm-card">
+        <!-- Dark: gold+muted split weight -->
+        <div class="wm-split-dark">
+          <span class="wm-name">PRINCIPIA<span class="lo">&thinsp;PARADOXICA</span></span>
+        </div>
+        <!-- Light: terracotta+navy confirmed split -->
+        <div class="wm-split-light">
+          <span style="font-family:var(--f-display);font-size:15px;font-weight:700;letter-spacing:0.18em;color:var(--terracotta);text-transform:uppercase">PRINCIPIA&thinsp;</span><span style="font-family:var(--f-display);font-size:15px;font-weight:600;letter-spacing:0.24em;color:var(--navy);text-transform:uppercase">PARADOXICA</span>
+        </div>
+        <p class="wm-tag dark-only">Split-weight: bold + light. Useful for headlines where hierarchy reads in one line.</p>
+        <p class="wm-tag light-only">Terracotta + navy split — confirmed from light-mode reference image.</p>
+        <span class="wm-label">Split · Mode-Aware</span>
+      </div>
+
+      <!-- 3. Accent split -->
+      <div class="wm-card">
+        <div>
+          <span class="wm-name">PARADOX<span class="cr">&thinsp;FOUNDRY</span></span>
+        </div>
+        <p class="wm-tag">Crimson accent on the studio name. Crimson retains full strength on both surfaces — unchanged across modes.</p>
+        <span class="wm-label">Crimson Accent</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── BRAND FAMILY ── -->
+  <section>
+    <div class="section-label">Brand Family</div>
+    <div class="brand-family-grid">
+
+      <div class="brand-tile">
+        <div class="brand-tile-rule"></div>
+        <div class="brand-tile-name">Principia Paradoxica</div>
+        <div class="brand-tile-role">Intellectual Property · Editorial Universe</div>
+        <div class="brand-tile-desc">Parent brand. The PP lemniscate mark in flat gold (dark) or navy/terracotta (light). Wax seal for editorial/publication contexts. The name invokes Newton's <em>Principia</em> recontextualised through paradox.</div>
+      </div>
+
+      <div class="brand-tile" style="border-top: 2px solid var(--gold);">
+        <div class="brand-tile-rule" style="background:var(--terracotta)"></div>
+        <div class="brand-tile-name">Paradox Foundry</div>
+        <div class="brand-tile-role">Production Studio · Creative Engine</div>
+        <div class="brand-tile-desc">Studio arm. Gear + alchemical flask mark. Flat gold on light surfaces; metallic-gradient on dark and print. Shares the PP tagline — confirming shared identity.</div>
+        <div class="brand-tile-contact">
+          paradoxfoundry.com · uk@paradoxfoundry.com · +44 7311 507 707
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>Principia Paradoxica · Design System</span>
+    <span>design/design-system-toggle.html · v1 · 2026-04-20</span>
+  </footer>
+
+</div><!-- /wrapper -->
+
+
+<script>
+  const html       = document.documentElement;
+  const toggle     = document.getElementById('modeToggle');
+  const optDark    = document.getElementById('optDark');
+  const optLight   = document.getElementById('optLight');
+
+  function applyTheme(theme) {
+    html.setAttribute('data-theme', theme);
+    if (theme === 'light') {
+      optDark.classList.remove('active');
+      optLight.classList.add('active');
+      toggle.setAttribute('aria-label', 'Switch to dark mode');
+    } else {
+      optDark.classList.add('active');
+      optLight.classList.remove('active');
+      toggle.setAttribute('aria-label', 'Switch to light mode');
+    }
+  }
+
+  function switchTheme() {
+    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+
+    // Brief transition class for smooth color animation
+    html.classList.add('is-transitioning');
+    applyTheme(next);
+    localStorage.setItem('pp-theme', next);
+
+    setTimeout(() => html.classList.remove('is-transitioning'), 320);
+  }
+
+  // Keyboard support on the toggle
+  toggle.addEventListener('click', switchTheme);
+  toggle.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTheme(); }
+  });
+
+  // Init: saved preference → system preference → default dark
+  (function init() {
+    const saved   = localStorage.getItem('pp-theme');
+    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme   = saved || (sysDark ? 'dark' : 'light');
+    applyTheme(theme);
+  })();
+
+  // Watch for OS-level changes (no localStorage override in place)
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    if (!localStorage.getItem('pp-theme')) {
+      html.classList.add('is-transitioning');
+      applyTheme(e.matches ? 'dark' : 'light');
+      setTimeout(() => html.classList.remove('is-transitioning'), 320);
+    }
+  });
+</script>
+
+</body>
+</html>

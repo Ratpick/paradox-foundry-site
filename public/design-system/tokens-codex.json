@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "register": "Codex Mode",
+    "version": "1.0",
+    "date": "2026-04-20",
+    "relation_to_existing": "Third distinct register. Does NOT alter dark or light mode tokens. Codex Mode is narrative and print-oriented — covers, diagrams, symbolic illustrations, editorial artefacts.",
+    "principle": "knowledge embodied, not interface displayed",
+    "rendering_target": "printed or engraved, not emitted",
+    "do_not_use_for": "UI components, interactive elements, buttons, cards, nav bars"
+  },
+
+  "color": {
+    "codex_paper": {
+      "token": "--codex-paper",
+      "value": "#f0e8d0",
+      "note": "Warm aged parchment. More yellowed and tactile than the light-mode ivory (#f4f1e8). Simulates oxidised vellum or laid paper.",
+      "contrast_surface": "all codex surfaces use paper as base"
+    },
+    "codex_paper_vellum": {
+      "token": "--codex-vellum",
+      "value": "#f8f2e0",
+      "note": "Lighter vellum highlight — for inner frames, illuminated areas, or compositions where the central zone is warmer and brighter than the field."
+    },
+    "codex_paper_shadow": {
+      "token": "--codex-shadow",
+      "value": "#d4c9a0",
+      "note": "Parchment depth — for frame bevels, inset borders, and areas that recede from the composition centre."
+    },
+    "codex_ink": {
+      "token": "--codex-ink",
+      "value": "#1c1e2c",
+      "note": "Deep ink blue-black. Slightly cooler and more blue-shifted than the UI charcoal (#1f1f23), suggesting real iron gall ink rather than digital black. Used for all body text, line-work, and structural outlines.",
+      "contrast_on_paper": "~17:1 — passes AAA"
+    },
+    "codex_ink_faint": {
+      "token": "--codex-ink-faint",
+      "value": "#3a3c52",
+      "note": "Faded ink — for secondary annotations, construction lines, ghosted geometry. Simulates ink that has lightened with age."
+    },
+    "codex_sepia": {
+      "token": "--codex-sepia",
+      "value": "#8a7040",
+      "note": "Warm sepia mid-tone — for mid-hierarchy labels, ornamental details, supporting text. Sits between ink and paper in luminosity."
+    },
+    "codex_gold": {
+      "token": "--codex-gold",
+      "value": "#b8920a",
+      "note": "Antique gold — shifted from UI gold (#c9a84c) toward ochre and pigment. More matte and warm, simulating leaf gold or iron oxide pigment rather than backlit screen gold. Still clearly related to core gold.",
+      "relation_to_ui_gold": "UI gold (#c9a84c) is emitted-light gold. Codex gold (#b8920a) is reflected-light gold — the same hue family, adjusted for a paper substrate.",
+      "use": "Headings (selected), ornamental rules, key symbolic accents, medallion fills"
+    },
+    "codex_gold_bright": {
+      "token": "--codex-gold-bright",
+      "value": "#d4a810",
+      "note": "Brighter ochre variant — for illuminated highlights within gold elements (e.g. the catch-light on a medallion or the brightest point of a leaf-gold heading)."
+    },
+    "codex_crimson": {
+      "token": "--codex-crimson",
+      "value": "#7c1a20",
+      "note": "Deepened and slightly muted crimson — slightly darker than UI crimson (#8c1a22). Evokes vermilion or dried madder pigment. Used very sparingly for emphasis, symbolic contrast, or ribbon/seal accents.",
+      "use": "Seals, ribbons, single-word emphasis in running text, symbolic contrast in compositions. NOT for large areas."
+    }
+  },
+
+  "typography": {
+    "principle": "Serif authority is preserved. Expressive use is allowed — mixed colour hierarchy, looser spacing, more generous leading than UI contexts.",
+    "display": {
+      "family": "Cinzel",
+      "fallback": "Trajan Pro, Georgia, serif",
+      "color_options": ["--codex-gold (for principal headings)", "--codex-ink (for structural headings)"],
+      "tracking": "0.15em–0.25em — slightly looser than UI, more manuscript-like",
+      "case": "UPPERCASE",
+      "note": "inferred — same family as dark/light modes, expressive use unlocked in Codex register"
+    },
+    "body": {
+      "family": "Cormorant Garamond",
+      "fallback": "EB Garamond, Garamond, serif",
+      "weight": "400 (upright), 300 italic (pullquote/caption)",
+      "color": "--codex-ink always",
+      "size": "17–18px at 1.75–1.9 leading — more generous than UI body text",
+      "note": "Body text is ALWAYS ink. Never gold. Never sepia. Legibility is absolute in the codex register."
+    },
+    "annotation": {
+      "family": "Cinzel",
+      "weight": "400",
+      "size": "10–11px",
+      "tracking": "2–3px",
+      "color": "--codex-sepia",
+      "note": "For diagram labels, plate captions, margin notes. Small, authoritative, unhurried."
+    },
+    "colophon": {
+      "family": "Cormorant Garamond or Cinzel",
+      "weight": "400",
+      "size": "10px",
+      "color": "--codex-sepia",
+      "note": "Plate number, date, version — the bottom matter of any codex composition."
+    }
+  },
+
+  "symbolic_language": {
+    "principle": "Every symbol must express paradox, duality, or recursion. Nothing is merely decorative. Visual interest is a by-product of conceptual necessity.",
+    "permitted_forms": [
+      "lemniscate / infinity loop (core PP mark — embedded, secondary, patterned)",
+      "impossible geometry (Penrose stairs, Necker cubes, self-referential structures)",
+      "recursive frames (a border that contains a smaller version of itself)",
+      "codex / book motifs (open book, manuscript page, bound volume)",
+      "seals and emblems (oval wax seal, heraldic oval, medallion)",
+      "compass-rose diagrams (radial construction lines, philosophical diagrams)",
+      "architectural paradox (impossible arches, self-supporting structures)"
+    ],
+    "prohibited_forms": [
+      "generic fantasy illustration (dragons, castles, etc.)",
+      "purely decorative flourishes with no conceptual connection",
+      "photorealistic rendering",
+      "gradients that simulate 3D UI elements"
+    ]
+  },
+
+  "layout_forms": {
+    "plate": {
+      "description": "Full-page composition — the primary Codex Mode format. A single unified composition filling the page or a large area. Analogous to a frontispiece, title page, or chapter plate.",
+      "structure": ["outer border frame", "inner field (the composition space)", "heading zone (top)", "central symbolic image", "caption / supporting text (lower)", "colophon (foot)"]
+    },
+    "cover": {
+      "description": "Book or document cover — vertical orientation, full-bleed. Typically darker or more saturated than interior plates.",
+      "structure": ["full bleed background (paper or ink)", "central emblem or mark", "title (large, gold)", "subtitle (smaller, ink)", "bottom band with publisher / date"]
+    },
+    "diagram_frame": {
+      "description": "Diagram or map — a bordered field containing a labelled diagram, geometric construction, or symbolic map. More structural than a plate.",
+      "structure": ["ruled double-border", "title bar above the field", "the diagram field with construction lines and labels", "annotation margin (optional)", "scale bar or legend (optional)"]
+    },
+    "emblem_container": {
+      "description": "A small contained composition — oval or circular, self-sufficient. Like a coin, seal, or medallion. Used for sub-brand marks, chapter ornaments, section dividers.",
+      "structure": ["outer ring (double rule)", "text ring (short phrase running the circumference)", "inner field with central symbol", "cardinal or quadrant labels"]
+    }
+  },
+
+  "texture_and_rendering": {
+    "grain": {
+      "method": "SVG feTurbulence filter or CSS repeating micro-pattern",
+      "opacity": "0.04–0.08 over paper background",
+      "note": "Suggests laid paper or letterpress texture. Should be subtle — noticed only on close inspection."
+    },
+    "tonal_variation": {
+      "method": "CSS radial-gradient overlays on the paper background",
+      "note": "Gentle warmth pooling at composition centre, cooler edges. Simulates uneven ink absorption or foxing."
+    },
+    "line_weight": {
+      "structural_lines": "1–1.5px, full ink opacity",
+      "construction_lines": "0.4–0.6px, faint ink (10–25% opacity)",
+      "ornamental_rules": "0.8px, codex gold at 60–80% opacity"
+    },
+    "avoid": [
+      "sharp digital glow (box-shadow: 0 0 20px gold)",
+      "high-saturation gradients",
+      "pure white (#ffffff) — always use vellum or paper",
+      "pure black (#000000) — always use codex ink"
+    ]
+  },
+
+  "relation_to_other_modes": {
+    "dark_mode": "Dark mode is cinematic and digital — gold on void, emitted light. Codex Mode is archival and print — ochre on parchment, reflected light.",
+    "light_mode": "Light mode is the UI/editorial register — clean ivory, functional, navigable. Codex Mode is non-navigable, compositional, print-oriented.",
+    "coexistence": "All three modes use the same brand mark (PP lemniscate) and typeface family (Cinzel). They share no surface tokens. They do share conceptual anchors: gold, crimson, paradox, duality."
+  }
+}

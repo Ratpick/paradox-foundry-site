@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Principia Paradoxica — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   TOKENS
+   Confirmed = directly extracted from reference images.
+   Inferred  = estimated; verify against source files.
+   ============================================================ */
+:root {
+  /* Confirmed */
+  --bg:           #18181c;
+  --gold:         #c9a84c;
+  --crimson:      #8c1a22;
+
+  /* Inferred */
+  --gold-light:   #d4af37;
+  --gold-dark:    #8a6f1e;
+  --gold-muted:   #7a6840;
+  --crimson-hi:   #b02030;
+  --surface:      #222228;
+  --surface-hi:   #2a2a32;
+  --border:       #3a3a44;
+  --border-gold:  #4a3f22;
+  --text:         #e8d9b0;
+  --text-dim:     #b0a080;
+  --muted:        #6a5e42;
+
+  /* Typography (all inferred) */
+  --f-display:    'Cinzel', 'Trajan Pro', Georgia, serif;
+  --f-bold:       'Cinzel Decorative', 'Cinzel', serif;
+  --f-editorial:  'Cormorant Garamond', 'EB Garamond', serif;
+  --f-ui:         'Inter', system-ui, sans-serif;
+  --f-mono:       'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--f-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Subtle diagonal hatch — evokes the allover texture without a data URL */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(201, 168, 76, 0.022) 0px, rgba(201, 168, 76, 0.022) 1px,
+      transparent 1px, transparent 28px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(201, 168, 76, 0.022) 0px, rgba(201, 168, 76, 0.022) 1px,
+      transparent 1px, transparent 28px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 48px 80px;
+}
+
+section { margin-bottom: 80px; }
+
+.section-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border), transparent);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 80px;
+  gap: 40px;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.brand-name {
+  font-family: var(--f-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.brand-sub {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.20em;
+  color: var(--gold-muted);
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+.header-meta {
+  text-align: right;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 2;
+}
+.header-meta .tagline {
+  font-family: var(--f-editorial);
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  display: block;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   COLOR SWATCHES
+   ============================================================ */
+.color-grid { display: grid; gap: 14px; }
+.color-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.color-grid-6 { grid-template-columns: repeat(6, 1fr); }
+
+@media (max-width: 900px) {
+  .color-grid-6 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.swatch {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.swatch-fill { height: 72px; }
+.swatch-meta {
+  padding: 12px 14px;
+  background: var(--surface);
+}
+.swatch-tier {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 3px;
+}
+.swatch-hex {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 5px;
+}
+.swatch-use {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+  display: block;
+}
+.tag-inferred {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  color: var(--gold-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 2px;
+  padding: 1px 6px;
+  margin-top: 5px;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.type-samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+@media (max-width: 900px) {
+  .type-samples { grid-template-columns: 1fr; }
+}
+
+.type-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.specimen-display {
+  font-family: var(--f-display);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.specimen-editorial {
+  font-family: var(--f-editorial);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+.specimen-ui {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.65;
+}
+.type-name {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+.type-note {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+/* Weight ladder */
+.weight-ladder {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+.weight-ladder-title {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.weight-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+.weight-row:last-child { border-bottom: none; }
+.weight-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  width: 90px;
+  flex-shrink: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.weight-sample {
+  font-family: var(--f-display);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   VISUAL MOTIFS
+   ============================================================ */
+.motifs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .motifs-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.motif-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.motif-icon {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.motif-name {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.motif-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+.comp-group { margin-bottom: 28px; }
+.comp-group-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.comp-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.82; }
+.btn-primary   { background: var(--gold); color: #111; }
+.btn-secondary { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+.btn-crimson   { background: var(--crimson); color: var(--text); }
+.btn-ghost     { background: transparent; border: 1px solid var(--border); color: var(--text-dim); }
+
+/* Badges */
+.badge {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.badge-gold    { background: rgba(201, 168, 76, 0.12); color: var(--gold);    border: 1px solid rgba(201, 168, 76, 0.30); }
+.badge-crimson { background: rgba(140,  26,  34, 0.18); color: #d06070;        border: 1px solid rgba(140,  26,  34, 0.40); }
+.badge-muted   { background: var(--surface-hi);          color: var(--muted);  border: 1px solid var(--border); }
+
+/* Cards */
+.cards-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-start; }
+.card-demo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  width: 280px;
+}
+.card-demo-accented { border-top: 2px solid var(--gold); border-color: var(--border-gold); border-top-color: var(--gold); }
+.card-title {
+  font-family: var(--f-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card-divider {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dark), transparent);
+  opacity: 0.5;
+  margin-bottom: 10px;
+}
+.card-body {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+/* ============================================================
+   WORDMARKS
+   ============================================================ */
+.wordmarks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+@media (max-width: 900px) {
+  .wordmarks-grid { grid-template-columns: 1fr; }
+}
+
+.wm-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  gap: 8px;
+}
+.wm-lockup { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wm-name {
+  font-family: var(--f-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.wm-name .lo     { font-weight: 400; color: var(--muted); }
+.wm-name .cr     { color: var(--crimson-hi); font-weight: 800; }
+.wm-tag          { font-size: 11px; color: var(--muted); line-height: 1.5; flex: 1; }
+.wm-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ============================================================
+   BRAND FAMILY
+   ============================================================ */
+.brand-family-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+@media (max-width: 700px) {
+  .brand-family-grid { grid-template-columns: 1fr; }
+}
+
+.brand-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+}
+.brand-tile-name {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.brand-tile-role {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.brand-tile-desc { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+.brand-tile-contact {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  line-height: 1.9;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-brand">
+      <!-- PP Brand Mark — SVG approximation of double-stroke lemniscate; replace with source SVG -->
+      <svg width="100" height="48" viewBox="0 0 120 57" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Principia Paradoxica mark">
+        <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">Principia Paradoxica</div>
+        <div class="brand-sub">Paradox Foundry</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      Design System v1 · 2026-04-20<br/>
+      Extracted from brand screenshots<br/>
+      <span class="tagline">Creating Reality from the Unbelievable</span>
+    </div>
+  </header>
+
+  <!-- ═══ COLOR HIERARCHY ═══ -->
+  <section>
+    <div class="section-label">Color Hierarchy</div>
+    <div class="color-grid color-grid-3">
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#c9a84c"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#c9a84c">Primary Gold</span>
+          <span class="swatch-hex">#c9a84c</span>
+          <span class="swatch-use">Logos, wordmarks, headings, key UI actions. The dominant brand signal — confirmed across all 5 reference images.</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#8c1a22"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#c06070">Crimson Accent</span>
+          <span class="swatch-hex">#8c1a22</span>
+          <span class="swatch-use">Split mark right-half, ribbons, editorial emphasis. Embodies the paradox/duality counterpoint to gold.</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#18181c; border-bottom: 1px solid #3a3a44"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#c9a84c">Deep Void</span>
+          <span class="swatch-hex">#18181c</span>
+          <span class="swatch-use">Primary background — near-black with warm charcoal undertone. The stage on which gold performs.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ EXTENDED PALETTE ═══ -->
+  <section>
+    <div class="section-label">Extended Palette</div>
+    <div class="color-grid color-grid-6">
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#d4af37"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#d4af37; font-size:11px">Gold Light</span>
+          <span class="swatch-hex">#d4af37</span>
+          <span class="tag-inferred">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#8a6f1e"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#b8962e; font-size:11px">Gold Dark</span>
+          <span class="swatch-hex">#8a6f1e</span>
+          <span class="tag-inferred">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#b02030"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#d06070; font-size:11px">Crimson Hi</span>
+          <span class="swatch-hex">#b02030</span>
+          <span class="tag-inferred">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#222228"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#888; font-size:11px">Surface</span>
+          <span class="swatch-hex">#222228</span>
+          <span class="tag-inferred">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#e8d9b0"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#e8d9b0; font-size:11px">Text Cream</span>
+          <span class="swatch-hex">#e8d9b0</span>
+          <span class="tag-inferred">inferred</span>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="swatch-fill" style="background:#3a3a44"></div>
+        <div class="swatch-meta">
+          <span class="swatch-tier" style="color:#888; font-size:11px">Border</span>
+          <span class="swatch-hex">#3a3a44</span>
+          <span class="tag-inferred">inferred</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ TYPOGRAPHY ═══ -->
+  <section>
+    <div class="section-label">Typography</div>
+    <div class="type-samples">
+
+      <div class="type-card">
+        <p class="specimen-display">PRINCIPIA<br/>PARADOXICA</p>
+        <div class="type-name">Cinzel · Display</div>
+        <div class="type-note">inferred — closest Google Fonts match for the Roman-caps serif wordmark. Source may be Trajan Pro or custom.</div>
+      </div>
+
+      <div class="type-card">
+        <p class="specimen-editorial">Creating Reality<br/>from the Unbelievable</p>
+        <div class="type-name">Cormorant Garamond · Editorial</div>
+        <div class="type-note">inferred — italic serif tagline treatment clearly visible in wax-seal hero (image 5). Light weight, flowing.</div>
+      </div>
+
+      <div class="type-card">
+        <p class="specimen-ui">The Paradox Foundry produces work at the intersection of imagination and engineering. Each artefact is singular.</p>
+        <div class="type-name">Inter · UI / Body</div>
+        <div class="type-note">inferred — interface body font not visible in brand assets. Recommended neutral companion for digital contexts.</div>
+      </div>
+
+    </div>
+
+    <!-- Cinzel weight ladder -->
+    <div class="weight-ladder">
+      <div class="weight-ladder-title">Cinzel · Weight Ladder</div>
+      <div class="weight-row">
+        <span class="weight-label">400 · Regular</span>
+        <span class="weight-sample" style="font-weight:400; color:var(--text-dim)">PARADOX FOUNDRY</span>
+      </div>
+      <div class="weight-row">
+        <span class="weight-label">600 · Semibold</span>
+        <span class="weight-sample" style="font-weight:600">PARADOX FOUNDRY</span>
+      </div>
+      <div class="weight-row">
+        <span class="weight-label">700 · Bold</span>
+        <span class="weight-sample" style="font-weight:700; color:var(--gold)">PARADOX FOUNDRY</span>
+      </div>
+      <div class="weight-row">
+        <span class="weight-label">900 · Black</span>
+        <span class="weight-sample" style="font-weight:900; color:var(--gold); font-size:26px">PARADOX FOUNDRY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ VISUAL MOTIFS ═══ -->
+  <section>
+    <div class="section-label">Visual Motifs</div>
+    <div class="motifs-grid">
+
+      <!-- Infinity loop -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="110" height="52" viewBox="0 0 120 57" fill="none">
+            <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="motif-name">Infinity Loop Mark</div>
+        <div class="motif-desc">Core PP mark — lemniscate with concentric double-stroke paths. Left loop circular, right loop slightly D-shaped. Paths weave at the centre crossing creating an angular junction. Confirmed.</div>
+      </div>
+
+      <!-- Split-color mark -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="110" height="52" viewBox="0 0 120 57" fill="none">
+            <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#8c1a22" stroke-width="3" fill="none" stroke-linejoin="round"/>
+            <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#8c1a22" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="motif-name">Split-Color Mark</div>
+        <div class="motif-desc">PP mark in gold / crimson split — left half gold, right half crimson. Embodies paradox: duality, tension, two forces in one continuous form. Confirmed (image 2).</div>
+      </div>
+
+      <!-- Gear + Flask -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="44" height="60" viewBox="0 0 44 60" fill="none">
+            <!-- Gear outer ring -->
+            <circle cx="22" cy="44" r="13" stroke="#c9a84c" stroke-width="2.5" fill="none"/>
+            <circle cx="22" cy="44" r="6" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <!-- Gear teeth (simplified) -->
+            <rect x="20" y="27" width="4" height="6" rx="1.5" fill="#c9a84c"/>
+            <rect x="20" y="55" width="4" height="6" rx="1.5" fill="#c9a84c"/>
+            <rect x="31" y="31" width="6" height="4" rx="1.5" fill="#c9a84c" transform="rotate(30 34 33)"/>
+            <rect x="4"  y="31" width="6" height="4" rx="1.5" fill="#c9a84c" transform="rotate(-30 7 33)"/>
+            <rect x="34" y="42" width="6" height="4" rx="1.5" fill="#c9a84c"/>
+            <rect x="2"  y="42" width="6" height="4" rx="1.5" fill="#c9a84c"/>
+            <!-- Flask neck -->
+            <rect x="18" y="11" width="8" height="3" rx="1" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <path d="M18 14 L18 24 L12 35" stroke="#c9a84c" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M26 14 L26 24 L32 35" stroke="#c9a84c" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+            <path d="M12 35 Q11 40 22 40 Q33 40 32 35" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <!-- Bubbles -->
+            <circle cx="20" cy="8" r="1.5" stroke="#c9a84c" stroke-width="1" fill="none"/>
+            <circle cx="24" cy="6" r="1" stroke="#c9a84c" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="motif-name">Gear · Flask</div>
+        <div class="motif-desc">Paradox Foundry sub-mark. Gear base + alchemical flask + hourglass form — craft, alchemy, the transformation of impossible ideas into physical reality. Confirmed (images 3, 4).</div>
+      </div>
+
+      <!-- Wax seal -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <svg width="62" height="62" viewBox="0 0 62 62" fill="none">
+            <!-- Wax seal oval -->
+            <ellipse cx="31" cy="30" rx="24" ry="22" stroke="#c9a84c" stroke-width="2.2" fill="rgba(139,26,34,0.12)"/>
+            <!-- Drip notches around edge (simplified) -->
+            <path d="M31 8 L33 4 L35 8" stroke="#c9a84c" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+            <path d="M31 52 L33 56 L35 52" stroke="#c9a84c" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+            <!-- Crimson ribbons -->
+            <path d="M12 40 L4 52" stroke="#8c1a22" stroke-width="4" stroke-linecap="round"/>
+            <path d="M50 40 L58 52" stroke="#8c1a22" stroke-width="4" stroke-linecap="round"/>
+            <!-- Book shape -->
+            <rect x="20" y="18" width="22" height="24" rx="1.5" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <line x1="31" y1="18" x2="31" y2="42" stroke="#c9a84c" stroke-width="1"/>
+            <!-- Impossible step motif (simplified) -->
+            <path d="M22 25 L28 25 L28 30 L31 30" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.6"/>
+            <path d="M40 25 L34 25 L34 30 L31 30" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="motif-name">Wax Seal · Heraldic</div>
+        <div class="motif-desc">PP editorial mark — oval gold wax seal with drip edge and crimson ribbon cross. Contains an impossible-geometry open book. Signals permanent authority and the codex form. Confirmed (image 5).</div>
+      </div>
+
+      <!-- Repeating texture -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <div style="
+            width: 110px; height: 52px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            background-image:
+              repeating-linear-gradient(45deg,  rgba(201,168,76,0.15) 0, rgba(201,168,76,0.15) 1px, transparent 1px, transparent 14px),
+              repeating-linear-gradient(-45deg, rgba(201,168,76,0.15) 0, rgba(201,168,76,0.15) 1px, transparent 1px, transparent 14px);
+            background-size: 14px 14px;
+          "></div>
+        </div>
+        <div class="motif-name">Allover Texture</div>
+        <div class="motif-desc">PP infinity mark used as a dense repeating pattern at very low opacity — functions as a branded surface texture on dark backgrounds. Confirmed (images 3, 4).</div>
+      </div>
+
+      <!-- Metallic treatment -->
+      <div class="motif-card">
+        <div class="motif-icon">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div style="width:40px; height:40px; border-radius:5px; background:linear-gradient(135deg, #5a4a10 0%, #d4af37 40%, #f5e090 60%, #c9a84c 75%, #7a5e10 100%);"></div>
+            <div style="width:40px; height:40px; border-radius:5px; background:linear-gradient(135deg, #3a0810 0%, #b02030 40%, #e06070 60%, #8c1a22 75%, #3a0810 100%);"></div>
+            <div style="width:40px; height:40px; border-radius:5px; background:linear-gradient(135deg, #08080c 0%, #2a2a34 40%, #3a3a46 60%, #18181c 75%, #08080c 100%);"></div>
+          </div>
+        </div>
+        <div class="motif-name">Metallic Treatment</div>
+        <div class="motif-desc">Gold, crimson, and black rendered with gradient metallic sheen. Brand operates in both flat-gold (2D/digital) and metallic-3D (print/physical) registers. Confirmed (images 2, 3, 5).</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ COMPONENTS ═══ -->
+  <section>
+    <div class="section-label">Components</div>
+
+    <div class="comp-group">
+      <div class="comp-group-label">Buttons</div>
+      <div class="comp-row">
+        <button class="btn btn-primary">Primary Action</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-crimson">Crimson</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+    </div>
+
+    <div class="comp-group">
+      <div class="comp-group-label">Badges</div>
+      <div class="comp-row">
+        <span class="badge badge-gold">Confirmed</span>
+        <span class="badge badge-crimson">Accent</span>
+        <span class="badge badge-muted">Inferred</span>
+        <span class="badge badge-gold">Principia Paradoxica</span>
+        <span class="badge badge-crimson">Paradox Foundry</span>
+      </div>
+    </div>
+
+    <div class="comp-group">
+      <div class="comp-group-label">Cards</div>
+      <div class="cards-row">
+        <div class="card-demo">
+          <div class="card-title">Standard Card</div>
+          <div class="card-divider"></div>
+          <div class="card-body">Surface container for grouping related content. Border uses the general --border token. Background: var(--surface).</div>
+        </div>
+        <div class="card-demo card-demo-accented">
+          <div class="card-title">Accented Card</div>
+          <div class="card-divider"></div>
+          <div class="card-body">Gold top-border treatment. Reserved for featured or highlighted content. border-top: 2px solid var(--gold).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WORDMARKS / LOCKUPS ═══ -->
+  <section>
+    <div class="section-label">Wordmarks · Lockups</div>
+    <div class="wordmarks-grid">
+
+      <div class="wm-card">
+        <div class="wm-lockup">
+          <svg width="26" height="13" viewBox="0 0 120 57" fill="none">
+            <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="3" fill="none"/>
+            <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#c9a84c" stroke-width="3" fill="none"/>
+            <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none"/>
+            <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#c9a84c" stroke-width="2.2" fill="none"/>
+          </svg>
+          <span class="wm-name">PRINCIPIA PARADOXICA</span>
+        </div>
+        <p class="wm-tag">Mark + full wordmark. Primary lockup for editorial, cover, and identity use.</p>
+        <span class="wm-label">Mark + Wordmark</span>
+      </div>
+
+      <div class="wm-card">
+        <div style="margin-bottom:4px">
+          <span class="wm-name">PRINCIPIA<span class="lo"> PARADOXICA</span></span>
+        </div>
+        <p class="wm-tag">Split-weight treatment. PRINCIPIA in bold, PARADOXICA in muted regular. Useful for headlines, feature titles, and editorial headings where the hierarchy reads in one line.</p>
+        <span class="wm-label">Split Weight</span>
+      </div>
+
+      <div class="wm-card">
+        <div style="margin-bottom:4px">
+          <span class="wm-name" style="font-size:18px">PARADOX<span class="cr"> FOUNDRY</span></span>
+        </div>
+        <p class="wm-tag">Gold / Crimson accent split applied to the studio name. The two forces of the PP mark — duality made textual. Studio production contexts.</p>
+        <span class="wm-label">Accent Split</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ BRAND FAMILY ═══ -->
+  <section>
+    <div class="section-label">Brand Family</div>
+    <div class="brand-family-grid">
+
+      <div class="brand-tile">
+        <div class="brand-tile-name">Principia Paradoxica</div>
+        <div class="brand-tile-role">Intellectual Property · Editorial Universe</div>
+        <div class="brand-tile-desc">The parent brand and creative universe. The name invokes Newton's <em>Principia</em> — a codex of first principles — recontextualised through paradox. The PP lemniscate mark in flat gold or split gold/crimson. Heraldic wax seal for editorial/publication contexts.</div>
+      </div>
+
+      <div class="brand-tile" style="border-top: 2px solid var(--gold);">
+        <div class="brand-tile-name">Paradox Foundry</div>
+        <div class="brand-tile-role">Production Studio · Creative Engine</div>
+        <div class="brand-tile-desc">The studio arm. The gear + alchemical flask mark distinguishes Foundry from the IP umbrella — suggesting physical craft, alchemy, production. The tagline "Creating Reality from the Unbelievable" appears on both brands, confirming shared identity.</div>
+        <div class="brand-tile-contact">
+          paradoxfoundry.com · uk@paradoxfoundry.com · +44 7311 507 707
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <span>Principia Paradoxica · Design System</span>
+    <span>design/design-system.html · v1 · 2026-04-20 · extracted from brand screenshots</span>
+  </footer>
+
+</div>
+</body>
+</html>

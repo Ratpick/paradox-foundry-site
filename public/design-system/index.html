@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-active="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Principia Paradoxica — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  /* ─── Reset ─────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ─── Shell tokens (meta layer — darker than any register) ──────── */
+  :root {
+    --sh-bg:           #0a0a0e;
+    --sh-bar:          #111118;
+    --sh-bar-border:   rgba(201,168,76,0.18);
+    --sh-text:         #c8c0a8;
+    --sh-text-dim:     #6a6458;
+    --sh-gold:         #c9a84c;
+    --sh-gold-dim:     rgba(201,168,76,0.50);
+    --sh-surface:      #18181f;
+    --sh-tab-hover:    rgba(201,168,76,0.08);
+    --sh-tab-active:   rgba(201,168,76,0.12);
+    --sh-head-height:  60px;
+    --sh-strip-height: 36px;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--sh-bg);
+    font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+    color: var(--sh-text);
+  }
+
+  /* ─── Layout ────────────────────────────────────────────────────── */
+  .shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ─── Top bar ───────────────────────────────────────────────────── */
+  .shell-header {
+    flex: 0 0 var(--sh-head-height);
+    height: var(--sh-head-height);
+    background: var(--sh-bar);
+    border-bottom: 1px solid var(--sh-bar-border);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .shell-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    text-decoration: none;
+    user-select: none;
+  }
+  .shell-brand svg { flex-shrink: 0; opacity: 0.90; }
+
+  .brand-wordmark { display: flex; flex-direction: column; gap: 1px; }
+
+  .brand-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.20em;
+    color: var(--sh-gold);
+    text-transform: uppercase; line-height: 1;
+  }
+  .brand-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 8.5px; font-weight: 400;
+    letter-spacing: 0.28em;
+    color: var(--sh-text-dim);
+    text-transform: uppercase; line-height: 1;
+  }
+
+  .shell-rule {
+    width: 1px; height: 28px;
+    background: var(--sh-bar-border);
+    margin: 0 24px; flex-shrink: 0;
+  }
+
+  /* Three-segment mode nav */
+  .mode-nav {
+    display: flex; align-items: stretch; gap: 2px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px; padding: 3px;
+    flex: 0 0 auto;
+  }
+  .mode-btn {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px; padding: 6px 20px;
+    border: none; background: transparent;
+    border-radius: 4px; cursor: pointer;
+    transition: background 0.18s ease;
+    position: relative; min-width: 96px; color: inherit;
+  }
+  .mode-btn:hover  { background: var(--sh-tab-hover); }
+  .mode-btn.active { background: var(--sh-tab-active); }
+  .mode-btn.active::after {
+    content: '';
+    position: absolute; bottom: 0;
+    left: 50%; transform: translateX(-50%);
+    width: 24px; height: 2px;
+    background: var(--sh-gold); border-radius: 1px;
+  }
+  .btn-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--sh-text-dim);
+    transition: color 0.18s ease; line-height: 1;
+  }
+  .mode-btn.active .btn-label,
+  .mode-btn:hover  .btn-label { color: var(--sh-gold); }
+  .btn-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 7.5px; font-weight: 400;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--sh-text-dim); opacity: 0.7; line-height: 1;
+  }
+
+  .shell-spacer { flex: 1; }
+
+  .shell-meta { display: flex; align-items: center; gap: 16px; flex: 0 0 auto; }
+  .meta-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--sh-text-dim);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 3px; padding: 3px 8px; line-height: 1;
+  }
+  .meta-link {
+    font-family: 'Cinzel', serif;
+    font-size: 8px; font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--sh-text-dim);
+    text-decoration: none; transition: color 0.15s; line-height: 1;
+  }
+  .meta-link:hover { color: var(--sh-gold); }
+
+  /* ─── Description strip ─────────────────────────────────────────── */
+  .mode-strip {
+    flex: 0 0 var(--sh-strip-height);
+    height: var(--sh-strip-height);
+    background: var(--sh-surface);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center;
+    padding: 0 24px; gap: 16px; overflow: hidden;
+  }
+  .strip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    flex-shrink: 0; transition: background 0.28s ease;
+  }
+  [data-active="dark"]  .strip-dot { background: var(--sh-gold); }
+  [data-active="light"] .strip-dot { background: #c4622a; }
+  [data-active="codex"] .strip-dot { background: #b8920a; }
+  .strip-desc {
+    font-family: 'Cinzel', serif;
+    font-size: 9px; font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--sh-text-dim);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .strip-desc em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 12px;
+    letter-spacing: 0.04em; text-transform: none;
+    font-weight: 300; color: var(--sh-text); margin-left: 4px;
+  }
+
+  /* ─── Iframe stage ───────────────────────────────────────────────── */
+  .iframe-stage {
+    flex: 1 1 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--sh-bg);
+  }
+
+  /* Each slot stacks full-size; only the visible one is opaque */
+  .frame-slot {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+
+  .register-frame {
+    position: absolute;
+    inset: 0; width: 100%; height: 100%;
+    border: none;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.32s ease;
+    background: transparent;
+    z-index: 1;
+  }
+  .register-frame.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ─── Fallback panel (shown when load fails) ─────────────────────── */
+  .frame-fallback {
+    position: absolute;
+    inset: 0; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sh-bg);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.28s ease;
+    z-index: 2;
+  }
+  /* error state: show fallback on top of (failed) iframe */
+  .frame-slot.frame-error .frame-fallback {
+    opacity: 1; pointer-events: auto;
+  }
+  .frame-slot.frame-error .register-frame {
+    opacity: 0; pointer-events: none;
+  }
+
+  .fallback-inner {
+    text-align: center;
+    max-width: 380px;
+    padding: 40px 24px;
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 4px;
+    background: var(--sh-surface);
+  }
+  .fb-glyph {
+    font-size: 32px;
+    color: var(--sh-gold);
+    opacity: 0.40;
+    display: block;
+    margin-bottom: 16px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .fb-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sh-text);
+    margin-bottom: 8px; line-height: 1.4;
+  }
+  .fb-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px; font-style: italic; font-weight: 300;
+    color: var(--sh-text-dim);
+    line-height: 1.7; margin-bottom: 20px;
+  }
+  .fb-desc code {
+    font-style: normal; font-size: 12px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    color: var(--sh-gold); opacity: 0.75;
+    background: rgba(201,168,76,0.08);
+    padding: 1px 5px; border-radius: 2px;
+  }
+  .fb-link {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 8.5px; font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--sh-gold); opacity: 0.70;
+    text-decoration: none;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 3px; padding: 6px 14px;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+  .fb-link:hover { opacity: 1; border-color: rgba(201,168,76,0.55); }
+
+  /* ─── Keyboard focus ─────────────────────────────────────────────── */
+  .mode-btn:focus-visible {
+    outline: 2px solid var(--sh-gold-dim);
+    outline-offset: 2px;
+  }
+
+  /* ─── Scrollbar ──────────────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.20); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.38); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ── Top bar ───────────────────────────────────────────────────── -->
+  <header class="shell-header" role="banner">
+
+    <a class="shell-brand" href="index.html" aria-label="Principia Paradoxica Design System home">
+      <svg width="42" height="20" viewBox="0 0 120 57" fill="none" aria-hidden="true">
+        <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z"
+              stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z"
+              stroke="#c9a84c" stroke-width="2.8" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z"
+              stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z"
+              stroke="#c9a84c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-wordmark">
+        <span class="brand-name">Principia Paradoxica</span>
+        <span class="brand-sub">Design System · v1.0</span>
+      </div>
+    </a>
+
+    <div class="shell-rule" aria-hidden="true"></div>
+
+    <nav class="mode-nav" role="tablist" aria-label="Register selector">
+      <button class="mode-btn active" role="tab" aria-selected="true"
+              data-mode="dark" id="tab-dark" aria-controls="frame-dark" tabindex="0">
+        <span class="btn-label">Dark</span>
+        <span class="btn-tag">Cinematic · Digital</span>
+      </button>
+      <button class="mode-btn" role="tab" aria-selected="false"
+              data-mode="light" id="tab-light" aria-controls="frame-light" tabindex="-1">
+        <span class="btn-label">Light</span>
+        <span class="btn-tag">Editorial · UI</span>
+      </button>
+      <button class="mode-btn" role="tab" aria-selected="false"
+              data-mode="codex" id="tab-codex" aria-controls="frame-codex" tabindex="-1">
+        <span class="btn-label">Codex</span>
+        <span class="btn-tag">Illustrative · Print</span>
+      </button>
+    </nav>
+
+    <div class="shell-spacer"></div>
+
+    <div class="shell-meta">
+      <span class="meta-badge">2026 · Paradox Foundry</span>
+      <!-- Relative paths — safe under any host or sub-path -->
+      <a class="meta-link" href="design-system-toggle.html" target="_blank"
+         rel="noopener" title="Open dark/light toggle page in new tab">Toggle ↗</a>
+      <a class="meta-link" href="codex-sample-plate.html" target="_blank"
+         rel="noopener" title="Open Codex sample plate in new tab">Plate ↗</a>
+    </div>
+
+  </header>
+
+  <!-- ── Mode description strip ────────────────────────────────────── -->
+  <div class="mode-strip" aria-live="polite" aria-atomic="true">
+    <div class="strip-dot" aria-hidden="true"></div>
+    <p class="strip-desc" id="strip-text">
+      Dark Mode —<em>Cinematic and digital. Gold on void. Emitted light. The primary UI register.</em>
+    </p>
+  </div>
+
+  <!-- ── Iframe stage ───────────────────────────────────────────────── -->
+  <main class="iframe-stage" role="main">
+
+    <!-- Dark register -->
+    <div class="frame-slot" id="slot-dark">
+      <div class="frame-fallback" id="fb-dark" role="alert" aria-live="assertive">
+        <div class="fallback-inner">
+          <span class="fb-glyph" aria-hidden="true">∞</span>
+          <p class="fb-title">Dark Mode register unavailable</p>
+          <p class="fb-desc">The file <code>design-system.html</code> could not be loaded.<br>Verify it exists in the same folder as this page.</p>
+          <a class="fb-link" href="design-system.html" target="_blank" rel="noopener">Open directly ↗</a>
+        </div>
+      </div>
+      <iframe
+        id="frame-dark"
+        class="register-frame visible"
+        src="design-system.html"
+        title="Dark Mode — Principia Paradoxica Design System"
+        role="tabpanel"
+        aria-labelledby="tab-dark"
+        loading="eager">
+      </iframe>
+    </div>
+
+    <!-- Light register -->
+    <div class="frame-slot" id="slot-light">
+      <div class="frame-fallback" id="fb-light" role="alert" aria-live="assertive">
+        <div class="fallback-inner">
+          <span class="fb-glyph" aria-hidden="true">∞</span>
+          <p class="fb-title">Light Mode register unavailable</p>
+          <p class="fb-desc">The file <code>design-system-light.html</code> could not be loaded.<br>Verify it exists in the same folder as this page.</p>
+          <a class="fb-link" href="design-system-light.html" target="_blank" rel="noopener">Open directly ↗</a>
+        </div>
+      </div>
+      <iframe
+        id="frame-light"
+        class="register-frame"
+        src="design-system-light.html"
+        title="Light Mode — Principia Paradoxica Design System"
+        role="tabpanel"
+        aria-labelledby="tab-light"
+        loading="lazy">
+      </iframe>
+    </div>
+
+    <!-- Codex register -->
+    <div class="frame-slot" id="slot-codex">
+      <div class="frame-fallback" id="fb-codex" role="alert" aria-live="assertive">
+        <div class="fallback-inner">
+          <span class="fb-glyph" aria-hidden="true">∞</span>
+          <p class="fb-title">Codex Mode register unavailable</p>
+          <p class="fb-desc">The file <code>design-system-codex.html</code> could not be loaded.<br>Verify it exists in the same folder as this page.</p>
+          <a class="fb-link" href="design-system-codex.html" target="_blank" rel="noopener">Open directly ↗</a>
+        </div>
+      </div>
+      <iframe
+        id="frame-codex"
+        class="register-frame"
+        src="design-system-codex.html"
+        title="Codex Mode — Principia Paradoxica Design System"
+        role="tabpanel"
+        aria-labelledby="tab-codex"
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </main>
+
+</div><!-- /.shell -->
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'pp-showcase-mode';
+
+  const MODES = {
+    dark: {
+      desc: 'Dark Mode —',
+      detail: 'Cinematic and digital. Gold on void. Emitted light. The primary UI register.'
+    },
+    light: {
+      desc: 'Light Mode —',
+      detail: 'Editorial and functional. Warm ivory surfaces. Charcoal text. Gold as accent only.'
+    },
+    codex: {
+      desc: 'Codex Mode —',
+      detail: 'Illustrative and print-oriented. Parchment and ochre. Knowledge embodied, not interface displayed.'
+    }
+  };
+
+  const shell   = document.querySelector('.shell');
+  const tabs    = document.querySelectorAll('.mode-btn');
+  const stripEl = document.getElementById('strip-text');
+
+  /* ── Load-error detection ─────────────────────────────────────────
+     For same-origin iframes we can inspect contentDocument on load.
+     We flag an error if:
+       - the document title contains '404' or 'not found'
+       - the body text content is very short (typical 404 page)
+       - readyState is not 'complete' after load fires (edge case)
+  ── */
+  function checkFrameLoad(iframe) {
+    const slotId  = iframe.id.replace('frame-', 'slot-');
+    const slot    = document.getElementById(slotId);
+    if (!slot) return;
+
+    try {
+      const doc   = iframe.contentDocument || iframe.contentWindow.document;
+      const title = (doc.title || '').toLowerCase();
+      const body  = (doc.body && doc.body.innerText) || '';
+
+      const looksLikeError =
+        title.includes('404') ||
+        title.includes('not found') ||
+        title.includes('error') ||
+        body.trim().length < 80; // near-empty body = serve error page
+
+      if (looksLikeError) {
+        slot.classList.add('frame-error');
+      }
+    } catch (e) {
+      // Cross-origin or security error — cannot inspect; assume OK.
+    }
+  }
+
+  document.querySelectorAll('.register-frame').forEach(iframe => {
+    iframe.addEventListener('load', () => checkFrameLoad(iframe));
+  });
+
+  /* ── Tab activation ───────────────────────────────────────────────── */
+  function activate(mode) {
+    if (!MODES[mode]) return;
+
+    shell.setAttribute('data-active', mode);
+
+    tabs.forEach(btn => {
+      const on = btn.dataset.mode === mode;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', String(on));
+      btn.setAttribute('tabindex', on ? '0' : '-1');
+    });
+
+    document.querySelectorAll('.register-frame').forEach(frame => {
+      const on = frame.id === `frame-${mode}`;
+      frame.classList.toggle('visible', on);
+    });
+
+    const info = MODES[mode];
+    stripEl.innerHTML = `${info.desc}<em>${info.detail}</em>`;
+
+    try { localStorage.setItem(STORAGE_KEY, mode); } catch (_) {}
+  }
+
+  tabs.forEach(btn => btn.addEventListener('click', () => activate(btn.dataset.mode)));
+
+  /* Arrow-key navigation within the tab list */
+  document.querySelector('.mode-nav').addEventListener('keydown', e => {
+    const all = [...tabs];
+    const idx = all.indexOf(document.querySelector('.mode-btn.active'));
+    let next = -1;
+    if      (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % all.length;
+    else if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'  ) next = (idx - 1 + all.length) % all.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End' ) next = all.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      all[next].focus();
+      activate(all[next].dataset.mode);
+    }
+  });
+
+  /* Init: restore saved preference → default dark */
+  (function init() {
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+    activate(saved && MODES[saved] ? saved : 'dark');
+  })();
+
+})();
+</script>
+</body>
+</html>

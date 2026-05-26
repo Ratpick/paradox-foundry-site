@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Principia Paradoxica — Codex Mode</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   CODEX TOKENS
+   A third, distinct register — narrative and print-oriented.
+   Does not alter dark or light mode tokens.
+   ============================================================ */
+:root {
+  --codex-paper:       #f0e8d0;
+  --codex-vellum:      #f8f2e0;
+  --codex-shadow:      #d4c9a0;
+  --codex-ink:         #1c1e2c;
+  --codex-ink-faint:   #3a3c52;
+  --codex-sepia:       #8a7040;
+  --codex-gold:        #b8920a;
+  --codex-gold-bright: #d4a810;
+  --codex-crimson:     #7c1a20;
+
+  --f-display:   'Cinzel', 'Trajan Pro', Georgia, serif;
+  --f-body:      'Cormorant Garamond', 'EB Garamond', serif;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+
+body {
+  background-color: var(--codex-paper);
+  color: var(--codex-ink);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.82;
+  /* Tonal variation: warmth at centre, cooler edges — aged paper effect */
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 30%, rgba(248,242,224,0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 70% at 20% 80%, rgba(28,30,44,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(28,30,44,0.025) 0%, transparent 60%);
+}
+
+/* Subtle paper grain via micro-pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg,   rgba(28,30,44,0.018) 0, rgba(28,30,44,0.018) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg,  rgba(28,30,44,0.012) 0, rgba(28,30,44,0.012) 1px, transparent 1px, transparent 4px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.codex {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 80px 60px 100px;
+}
+
+/* Ornamental horizontal rule */
+.rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--codex-gold) 20%, var(--codex-gold) 80%, transparent 100%);
+  opacity: 0.55;
+  margin: 48px 0;
+}
+.rule-thin {
+  opacity: 0.3;
+  margin: 32px 0;
+}
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead {
+  text-align: center;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(184,146,10,0.3);
+  margin-bottom: 72px;
+}
+.masthead-eyebrow {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  margin-bottom: 20px;
+}
+.masthead-title {
+  font-family: var(--f-display);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--codex-gold);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.masthead-subtitle {
+  font-family: var(--f-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--codex-ink);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.masthead-tagline {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--codex-sepia);
+  letter-spacing: 0.03em;
+}
+.masthead-mark {
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================================
+   CHAPTER HEADINGS
+   ============================================================ */
+.chapter {
+  margin-bottom: 56px;
+}
+.chapter-number {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  margin-bottom: 6px;
+}
+.chapter-title {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--codex-ink);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(184,146,10,0.35);
+}
+.chapter-title.gold { color: var(--codex-gold); }
+
+.body-text {
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--codex-ink);
+  margin-bottom: 20px;
+}
+.body-text em {
+  color: var(--codex-sepia);
+  font-style: italic;
+}
+.pullquote {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--codex-sepia);
+  border-left: 2px solid var(--codex-gold);
+  padding-left: 24px;
+  margin: 32px 0;
+}
+
+/* ============================================================
+   PALETTE — shown as ink swatches, not UI boxes
+   ============================================================ */
+.palette-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.ink-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ink-spot {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(28,30,44,0.12);
+}
+.ink-label {
+  font-family: var(--f-display);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  text-align: center;
+  max-width: 72px;
+  line-height: 1.4;
+}
+.ink-hex {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--codex-sepia);
+  opacity: 0.7;
+}
+
+/* ============================================================
+   TYPOGRAPHY SPECIMENS
+   ============================================================ */
+.type-specimen {
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(28,30,44,0.1);
+}
+.type-specimen:last-child { border-bottom: none; }
+
+.specimen-cinzel-gold {
+  font-family: var(--f-display);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--codex-gold);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.specimen-cinzel-ink {
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--codex-ink);
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.specimen-cormorant {
+  font-family: var(--f-body);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--codex-ink);
+  margin-bottom: 8px;
+}
+.specimen-cormorant-italic {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--codex-sepia);
+  margin-bottom: 8px;
+}
+.specimen-annotation {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+}
+.type-label {
+  font-family: var(--f-display);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  opacity: 0.7;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   SYMBOLIC VOCABULARY — SVG examples
+   ============================================================ */
+.symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 16px;
+}
+.symbol-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 16px 20px;
+  border: 1px solid rgba(184,146,10,0.28);
+  background: var(--codex-vellum);
+}
+.symbol-name {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  text-align: center;
+}
+.symbol-desc {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--codex-sepia);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   LAYOUT FORMS — wireframe sketches
+   ============================================================ */
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.layout-frame {
+  border: 1px solid rgba(184,146,10,0.35);
+  padding: 4px;
+  background: var(--codex-vellum);
+}
+.layout-inner {
+  border: 0.5px solid rgba(28,30,44,0.15);
+  padding: 16px 12px 12px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.layout-zone {
+  font-family: var(--f-display);
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  opacity: 0.6;
+  text-align: center;
+  padding: 4px;
+  border: 0.5px dashed rgba(28,30,44,0.15);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.layout-zone.tall { flex: 3; }
+.layout-zone.fill {
+  background: rgba(184,146,10,0.06);
+  border-color: rgba(184,146,10,0.25);
+}
+.layout-name {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--codex-ink);
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+.layout-note {
+  font-family: var(--f-body);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--codex-sepia);
+  line-height: 1.45;
+}
+
+/* ============================================================
+   COMPARISON TABLE — three modes side by side
+   ============================================================ */
+.mode-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--f-body);
+  font-size: 15px;
+}
+.mode-table th {
+  font-family: var(--f-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid rgba(184,146,10,0.35);
+}
+.mode-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(28,30,44,0.1);
+  color: var(--codex-ink);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.mode-table tr:last-child td { border-bottom: none; }
+.mode-table .highlight { color: var(--codex-gold); font-style: italic; }
+
+/* ============================================================
+   COLOPHON
+   ============================================================ */
+.colophon {
+  margin-top: 80px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(184,146,10,0.3);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-display);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--codex-sepia);
+  opacity: 0.7;
+}
+
+</style>
+</head>
+<body>
+<!-- Hidden SVG: paper grain filter -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" seed="8" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.12  0 0 0 0 0.17  0 0 0 0.055 0" in="noise" result="tinted"/>
+      <feBlend in="SourceGraphic" in2="tinted" mode="multiply"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="codex">
+
+  <!-- ═══ MASTHEAD ═══ -->
+  <header class="masthead">
+    <div class="masthead-eyebrow">Principia Paradoxica · Design System</div>
+    <h1 class="masthead-title">Codex Mode</h1>
+    <div class="masthead-subtitle">Illustrative Register</div>
+    <div class="masthead-tagline">knowledge embodied, not interface displayed</div>
+    <div class="masthead-mark">
+      <!-- PP mark in codex gold / ink style -->
+      <svg width="110" height="52" viewBox="0 0 120 57" fill="none" aria-label="Principia Paradoxica mark">
+        <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#b8920a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#b8920a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#1c1e2c" stroke-width="1.8" fill="none" stroke-linejoin="round" opacity="0.55"/>
+        <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#1c1e2c" stroke-width="1.8" fill="none" stroke-linejoin="round" opacity="0.55"/>
+      </svg>
+    </div>
+  </header>
+
+
+  <!-- ═══ I. PROEM ═══ -->
+  <div class="chapter">
+    <div class="chapter-number">I</div>
+    <h2 class="chapter-title">Proem</h2>
+
+    <p class="body-text">
+      The Principia Paradoxica design system operates in three distinct registers. The <em>Dark Mode</em> is cinematic and digital — gold on void, light emitted. The <em>Light Mode</em> is editorial and navigable — ivory and charcoal, functional clarity. The <em>Codex Mode</em> is neither. It is the print-facing, narrative-facing, symbolic-facing expression of the brand: the register of covers, diagrams, seals, and artefacts.
+    </p>
+
+    <div class="pullquote">
+      Codex Mode should feel like an illuminated manuscript, a philosophical diagram, a symbolic artefact, an editorial plate or frontispiece.
+    </div>
+
+    <p class="body-text">
+      It does not use standard UI components. It does not have buttons, cards, or navigation. It has compositions, plates, frames, and emblems. It is the register in which the brand becomes an object rather than an interface.
+    </p>
+
+    <p class="body-text">
+      Codex Mode coexists with the other registers without altering them. Its tokens are prefixed <em>--codex-</em> and are defined independently. Its surfaces are paper, not screens. Its rendering goal is <em>printed or engraved, not emitted.</em>
+    </p>
+  </div>
+
+  <span class="rule"></span>
+
+
+  <!-- ═══ II. THE PALETTE ═══ -->
+  <div class="chapter">
+    <div class="chapter-number">II</div>
+    <h2 class="chapter-title gold">The Palette</h2>
+
+    <p class="body-text">
+      Codex colours are drawn from natural pigments and aged substrates. The gold shifts from the UI gold (#c9a84c) toward ochre — <em>reflected light, not emitted</em>. The ink carries the slight blue cast of iron gall. The paper holds the warmth of oxidised vellum.
+    </p>
+
+    <!-- Primary swatches -->
+    <div class="palette-row" style="margin-top:32px">
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#f0e8d0; border-color: rgba(28,30,44,0.2)"></div>
+        <div class="ink-label">Codex Paper</div>
+        <div class="ink-hex">#f0e8d0</div>
+      </div>
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#1c1e2c"></div>
+        <div class="ink-label">Codex Ink</div>
+        <div class="ink-hex">#1c1e2c</div>
+      </div>
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#b8920a"></div>
+        <div class="ink-label">Codex Gold</div>
+        <div class="ink-hex">#b8920a</div>
+      </div>
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#7c1a20"></div>
+        <div class="ink-label">Codex Crimson</div>
+        <div class="ink-hex">#7c1a20</div>
+      </div>
+    </div>
+
+    <!-- Secondary swatches -->
+    <div class="palette-row" style="margin-top:20px">
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#f8f2e0; border-color: rgba(28,30,44,0.15)"></div>
+        <div class="ink-label">Vellum</div>
+        <div class="ink-hex">#f8f2e0</div>
+      </div>
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#d4c9a0; border-color: rgba(28,30,44,0.2)"></div>
+        <div class="ink-label">Paper Shadow</div>
+        <div class="ink-hex">#d4c9a0</div>
+      </div>
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#8a7040"></div>
+        <div class="ink-label">Sepia</div>
+        <div class="ink-hex">#8a7040</div>
+      </div>
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#3a3c52"></div>
+        <div class="ink-label">Faint Ink</div>
+        <div class="ink-hex">#3a3c52</div>
+      </div>
+      <div class="ink-swatch">
+        <div class="ink-spot" style="background:#d4a810"></div>
+        <div class="ink-label">Gold Bright</div>
+        <div class="ink-hex">#d4a810</div>
+      </div>
+    </div>
+
+    <span class="rule rule-thin" style="margin-top:32px"></span>
+
+    <!-- Gold shift note -->
+    <p class="body-text" style="font-size:15px">
+      The UI gold (#c9a84c) and the Codex gold (#b8920a) are the same hue family at different luminosity — one tuned for a backlit screen, one for a paper substrate under ambient light. They are the same material seen in different conditions, not two different colours.
+    </p>
+
+    <!-- Visual gold comparison -->
+    <div style="display:flex; gap:0; margin-top:16px; max-width:320px;">
+      <div style="flex:1; height:32px; background:#c9a84c;"></div>
+      <div style="flex:1; height:32px; background:#b8920a;"></div>
+    </div>
+    <div style="display:flex; max-width:320px; margin-top:6px;">
+      <div style="flex:1; font-family:var(--f-display); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--codex-sepia)">UI Gold · emitted</div>
+      <div style="flex:1; font-family:var(--f-display); font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--codex-sepia); text-align:right">Codex Gold · reflected</div>
+    </div>
+  </div>
+
+  <span class="rule"></span>
+
+
+  <!-- ═══ III. TYPOGRAPHY ═══ -->
+  <div class="chapter">
+    <div class="chapter-number">III</div>
+    <h2 class="chapter-title">The Ink</h2>
+
+    <p class="body-text">
+      Typography in Codex Mode preserves the serif authority of Cinzel while allowing more expressive use — mixed colour hierarchies, looser spacing, more generous leading. The body text is always ink: never gold, never sepia. Legibility is absolute.
+    </p>
+
+    <div class="type-specimen">
+      <div class="specimen-cinzel-gold">PRINCIPIA<br/>PARADOXICA</div>
+      <div class="type-label">Cinzel 700 · Gold · Principal Heading</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="specimen-cinzel-ink">The Book of First Principles</div>
+      <div class="type-label">Cinzel 600 · Ink · Structural Heading</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="specimen-cormorant">
+        The paradox is not a failure of logic, but the mark<br/>
+        of a system encountering its own boundary.
+      </div>
+      <div class="type-label">Cormorant Garamond 400 · Ink · Body 17px / 1.85 leading</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="specimen-cormorant-italic">
+        Creating Reality from the Unbelievable
+      </div>
+      <div class="type-label">Cormorant Garamond 300 Italic · Sepia · Tagline / Pullquote</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="specimen-annotation">Plate IV · Vol. I · MMXXVI · Paradox Foundry</div>
+      <div class="type-label">Cinzel 400 · Sepia · Annotation / Colophon · 10px / 3px tracking</div>
+    </div>
+  </div>
+
+  <span class="rule"></span>
+
+
+  <!-- ═══ IV. SYMBOLIC VOCABULARY ═══ -->
+  <div class="chapter">
+    <div class="chapter-number">IV</div>
+    <h2 class="chapter-title">The Symbol</h2>
+
+    <p class="body-text">
+      Every form in Codex Mode must earn its place through conceptual necessity. The visual vocabulary is drawn from paradox, duality, and recursion — not from generic ornament. What follows are the canonical symbolic forms and the rules governing their use.
+    </p>
+
+    <div class="symbol-grid" style="margin-top:32px">
+
+      <!-- 1. Lemniscate — codex treatment -->
+      <div class="symbol-tile">
+        <svg width="100" height="48" viewBox="0 0 120 57" fill="none">
+          <!-- Outer paths: gold ochre, engraved weight -->
+          <path d="M60 28.5C55.5 20 46.5 11 33 11C18 11 7 19.5 7 28.5C7 37.5 18 46 33 46C46.5 46 55.5 37 60 28.5Z" stroke="#b8920a" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+          <path d="M60 28.5C64.5 20 73.5 11 87 11C102 11 113 19.5 113 28.5C113 37.5 102 46 87 46C73.5 46 64.5 37 60 28.5Z" stroke="#b8920a" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+          <!-- Inner paths: faint ink construction lines -->
+          <path d="M60 28.5C57.5 23 51 16 40 16C28 16 19 21.5 19 28.5C19 35.5 28 41 40 41C51 41 57.5 34 60 28.5Z" stroke="#1c1e2c" stroke-width="1.4" fill="none" stroke-linejoin="round" opacity="0.45"/>
+          <path d="M60 28.5C62.5 23 69 16 80 16C92 16 101 21.5 101 28.5C101 35.5 92 41 80 41C69 41 62.5 34 60 28.5Z" stroke="#1c1e2c" stroke-width="1.4" fill="none" stroke-linejoin="round" opacity="0.45"/>
+          <!-- Construction point at crossing -->
+          <circle cx="60" cy="28.5" r="2.5" fill="#b8920a" opacity="0.7"/>
+        </svg>
+        <div class="symbol-name">Lemniscate</div>
+        <div class="symbol-desc">The core mark. In Codex Mode: outer paths in gold, inner in faint ink. Construction point visible at the crossing.</div>
+      </div>
+
+      <!-- 2. Impossible geometry -->
+      <div class="symbol-tile">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <!-- Penrose triangle approximation — impossible structure -->
+          <!-- Three beams forming an impossible tri-bar -->
+          <!-- Top beam (horizontal) -->
+          <path d="M20 20 L60 20 L60 28 L28 28 L28 56 L20 56 Z" stroke="#1c1e2c" stroke-width="1.2" fill="rgba(184,146,10,0.08)" stroke-linejoin="round"/>
+          <!-- Right beam (diagonal down-left) -->
+          <path d="M60 20 L76 48 L68 52 L54 28 L28 56 L20 56 Z" stroke="#1c1e2c" stroke-width="1.2" fill="rgba(28,30,44,0.06)" stroke-linejoin="round"/>
+          <!-- Bottom-left beam (diagonal up) -->
+          <path d="M20 56 L20 20 L28 20 L28 56 L68 52 L72 60 Z" stroke="#1c1e2c" stroke-width="1.2" fill="rgba(212,200,160,0.4)" stroke-linejoin="round"/>
+          <!-- Highlight lines suggesting depth -->
+          <line x1="28" y1="20" x2="28" y2="28" stroke="#b8920a" stroke-width="0.8" opacity="0.6"/>
+          <line x1="60" y1="20" x2="54" y2="28" stroke="#b8920a" stroke-width="0.8" opacity="0.6"/>
+        </svg>
+        <div class="symbol-name">Impossible Geometry</div>
+        <div class="symbol-desc">The tri-bar — a structure that cannot exist yet presents itself completely. Duality of appearance and reality.</div>
+      </div>
+
+      <!-- 3. Recursive frame -->
+      <div class="symbol-tile">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <rect x="4"  y="4"  width="72" height="72" stroke="#1c1e2c" stroke-width="1.2" fill="none"/>
+          <rect x="4"  y="4"  width="72" height="72" stroke="#b8920a" stroke-width="0.5" fill="none" stroke-dasharray="2 4"/>
+          <rect x="14" y="14" width="52" height="52" stroke="#1c1e2c" stroke-width="1"   fill="none"/>
+          <rect x="24" y="24" width="32" height="32" stroke="#b8920a" stroke-width="0.8" fill="none"/>
+          <rect x="24" y="24" width="32" height="32" stroke="#1c1e2c" stroke-width="0.4" fill="none" stroke-dasharray="1 3"/>
+          <rect x="32" y="32" width="16" height="16" stroke="#1c1e2c" stroke-width="0.8" fill="rgba(184,146,10,0.1)"/>
+          <!-- Corner marks -->
+          <line x1="4"  y1="4"  x2="14" y2="14" stroke="#b8920a" stroke-width="0.6" opacity="0.5"/>
+          <line x1="76" y1="4"  x2="66" y2="14" stroke="#b8920a" stroke-width="0.6" opacity="0.5"/>
+          <line x1="4"  y1="76" x2="14" y2="66" stroke="#b8920a" stroke-width="0.6" opacity="0.5"/>
+          <line x1="76" y1="76" x2="66" y2="66" stroke="#b8920a" stroke-width="0.6" opacity="0.5"/>
+        </svg>
+        <div class="symbol-name">Recursive Frame</div>
+        <div class="symbol-desc">A border that contains a smaller version of itself. The structure recursing inward without limit — a contained infinity.</div>
+      </div>
+
+      <!-- 4. Codex / book motif -->
+      <div class="symbol-tile">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- Open book, flat -->
+          <path d="M36 60 Q18 52 14 28 L18 12 L36 15 L54 12 L58 28 Q54 52 36 60Z" stroke="#1c1e2c" stroke-width="1.2" fill="rgba(248,242,224,0.8)" stroke-linejoin="round"/>
+          <!-- Spine -->
+          <line x1="36" y1="15" x2="36" y2="60" stroke="#b8920a" stroke-width="1.2" opacity="0.8"/>
+          <!-- Page lines (left) -->
+          <line x1="20" y1="24" x2="34" y2="25" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+          <line x1="19" y1="30" x2="33" y2="31" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+          <line x1="19" y1="36" x2="33" y2="37" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+          <line x1="20" y1="42" x2="34" y2="43" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+          <!-- Impossible geometry within left page -->
+          <path d="M22 34 L28 34 L28 40 L32 40" stroke="#b8920a" stroke-width="0.8" fill="none" opacity="0.7"/>
+          <path d="M32 28 L26 28 L26 34 L22 34" stroke="#1c1e2c" stroke-width="0.8" fill="none" opacity="0.4"/>
+          <!-- Page lines (right) -->
+          <line x1="38" y1="25" x2="52" y2="24" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+          <line x1="39" y1="31" x2="53" y2="30" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+          <line x1="39" y1="37" x2="53" y2="36" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+          <line x1="38" y1="43" x2="52" y2="42" stroke="#1c1e2c" stroke-width="0.5" opacity="0.3"/>
+        </svg>
+        <div class="symbol-name">Codex · Book</div>
+        <div class="symbol-desc">The open book. Pages contain impossible geometry — knowledge that folds back on itself. The central form of the Principia Paradoxica editorial mark.</div>
+      </div>
+
+      <!-- 5. Emblem / seal -->
+      <div class="symbol-tile">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- Outer seal oval -->
+          <ellipse cx="36" cy="36" rx="30" ry="28" stroke="#1c1e2c" stroke-width="1.2" fill="rgba(248,242,224,0.6)"/>
+          <ellipse cx="36" cy="36" rx="30" ry="28" stroke="#b8920a" stroke-width="0.5" fill="none" stroke-dasharray="2 3"/>
+          <!-- Crimson ribbons -->
+          <path d="M11 46 L4 58" stroke="#7c1a20" stroke-width="3" stroke-linecap="round"/>
+          <path d="M61 46 L68 58" stroke="#7c1a20" stroke-width="3" stroke-linecap="round"/>
+          <!-- Wax drip point -->
+          <path d="M36 8 L38 4 L40 8" stroke="#b8920a" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+          <!-- Inner lemniscate (tiny) -->
+          <path d="M36 36C34.5 33 31.5 30 27.5 30C23 30 20.5 32.5 20.5 36C20.5 39.5 23 42 27.5 42C31.5 42 34.5 39 36 36Z" stroke="#b8920a" stroke-width="1.2" fill="none"/>
+          <path d="M36 36C37.5 33 40.5 30 44.5 30C49 30 51.5 32.5 51.5 36C51.5 39.5 49 42 44.5 42C40.5 42 37.5 39 36 36Z" stroke="#b8920a" stroke-width="1.2" fill="none"/>
+          <!-- Inner ring -->
+          <path d="M36 36C35 34.5 33 32.5 30 32.5C26.5 32.5 24.5 34 24.5 36C24.5 38 26.5 39.5 30 39.5C33 39.5 35 37.5 36 36Z" stroke="#1c1e2c" stroke-width="0.8" fill="none" opacity="0.4"/>
+          <path d="M36 36C37 34.5 39 32.5 42 32.5C45.5 32.5 47.5 34 47.5 36C47.5 38 45.5 39.5 42 39.5C39 39.5 37 37.5 36 36Z" stroke="#1c1e2c" stroke-width="0.8" fill="none" opacity="0.4"/>
+        </svg>
+        <div class="symbol-name">Emblem · Seal</div>
+        <div class="symbol-desc">The wax seal form — oval field, crimson ribbon, gold drip edge. The PP mark embedded within. Used for chapter openings and editorial authority marks.</div>
+      </div>
+
+      <!-- 6. Philosophical diagram -->
+      <div class="symbol-tile">
+        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+          <!-- Compass-rose diagram -->
+          <circle cx="36" cy="36" r="30" stroke="#1c1e2c" stroke-width="1" fill="none"/>
+          <circle cx="36" cy="36" r="29" stroke="#b8920a" stroke-width="0.4" fill="none"/>
+          <!-- 8 radii -->
+          <line x1="36" y1="6"  x2="36" y2="66" stroke="#1c1e2c" stroke-width="0.4" opacity="0.2"/>
+          <line x1="6"  y1="36" x2="66" y2="36" stroke="#1c1e2c" stroke-width="0.4" opacity="0.2"/>
+          <line x1="15" y1="15" x2="57" y2="57" stroke="#1c1e2c" stroke-width="0.4" opacity="0.2"/>
+          <line x1="57" y1="15" x2="15" y2="57" stroke="#1c1e2c" stroke-width="0.4" opacity="0.2"/>
+          <!-- Inner circle -->
+          <circle cx="36" cy="36" r="14" stroke="#b8920a" stroke-width="0.8" fill="rgba(184,146,10,0.06)"/>
+          <!-- Tiny lemniscate in centre -->
+          <path d="M36 36C35.2 34.5 33.5 33 31.5 33C29 33 27.5 34.4 27.5 36C27.5 37.6 29 39 31.5 39C33.5 39 35.2 37.5 36 36Z" stroke="#b8920a" stroke-width="1" fill="none"/>
+          <path d="M36 36C36.8 34.5 38.5 33 40.5 33C43 33 44.5 34.4 44.5 36C44.5 37.6 43 39 40.5 39C38.5 39 36.8 37.5 36 36Z" stroke="#b8920a" stroke-width="1" fill="none"/>
+          <!-- Cardinal diamonds -->
+          <polygon points="36,6 38,9 36,12 34,9" fill="#b8920a" opacity="0.6"/>
+          <polygon points="66,36 63,38 60,36 63,34" fill="#b8920a" opacity="0.6"/>
+          <polygon points="36,66 38,63 36,60 34,63" fill="#b8920a" opacity="0.6"/>
+          <polygon points="6,36 9,38 12,36 9,34" fill="#b8920a" opacity="0.6"/>
+        </svg>
+        <div class="symbol-name">Philosophical Diagram</div>
+        <div class="symbol-desc">Radial construction — compass-rose with central emblem. Used for diagrams, maps of concepts, and emblems. Suggests completeness and orientation.</div>
+      </div>
+
+    </div>
+
+    <p class="body-text" style="margin-top:28px; font-size:15px; font-style:italic; color:var(--codex-sepia)">
+      Rule: every symbol must express paradox, duality, or recursion. Ornament is not justified by visual interest alone.
+    </p>
+  </div>
+
+  <span class="rule"></span>
+
+
+  <!-- ═══ V. LAYOUT FORMS ═══ -->
+  <div class="chapter">
+    <div class="chapter-number">V</div>
+    <h2 class="chapter-title">The Form</h2>
+
+    <p class="body-text">
+      Codex Mode defines four structural layout forms in place of UI components. Each has a defined zone hierarchy and compositional logic. They minimise interface affordances and favour balance and symbolic weight.
+    </p>
+
+    <div class="layout-grid" style="margin-top:32px">
+
+      <div>
+        <div class="layout-frame">
+          <div class="layout-inner">
+            <div class="layout-zone" style="flex:0.5">Heading</div>
+            <div class="layout-zone" style="flex:0.3; background:rgba(184,146,10,0.04); border-color:rgba(184,146,10,0.2)">Rule</div>
+            <div class="layout-zone fill tall">Central Symbolic Image</div>
+            <div class="layout-zone" style="flex:0.3; background:rgba(184,146,10,0.04); border-color:rgba(184,146,10,0.2)">Rule</div>
+            <div class="layout-zone">Supporting Text</div>
+            <div class="layout-zone" style="flex:0.4; opacity:0.5">Colophon</div>
+          </div>
+        </div>
+        <div class="layout-name">Plate</div>
+        <div class="layout-note">Full-page composition — frontispiece, chapter plate, title page.</div>
+      </div>
+
+      <div>
+        <div class="layout-frame">
+          <div class="layout-inner">
+            <div class="layout-zone fill tall">Full-Bleed Background</div>
+            <div class="layout-zone" style="background:rgba(184,146,10,0.06); border-color:rgba(184,146,10,0.2)">Central Emblem</div>
+            <div class="layout-zone">Title</div>
+            <div class="layout-zone" style="flex:0.5; opacity:0.5">Publisher · Date</div>
+          </div>
+        </div>
+        <div class="layout-name">Cover</div>
+        <div class="layout-note">Vertical, full-bleed. Central emblem + title. Book or document cover.</div>
+      </div>
+
+      <div>
+        <div class="layout-frame">
+          <div class="layout-inner">
+            <div class="layout-zone" style="flex:0.4">Title Bar</div>
+            <div class="layout-zone fill tall" style="background:rgba(184,146,10,0.04); border:1px solid rgba(184,146,10,0.2)">Diagram Field</div>
+            <div class="layout-zone" style="flex:0.4; font-size:7.5px">Annotations · Legend</div>
+          </div>
+        </div>
+        <div class="layout-name">Diagram Frame</div>
+        <div class="layout-note">Bordered field with title and annotation zones. Geometric and concept diagrams.</div>
+      </div>
+
+    </div>
+
+    <!-- Emblem container — shown inline, circular -->
+    <div style="margin-top:36px; display:flex; gap:36px; align-items:flex-start; flex-wrap:wrap;">
+      <div>
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <!-- Emblem container example -->
+          <circle cx="60" cy="60" r="56" stroke="#1c1e2c" stroke-width="1.2" fill="rgba(248,242,224,0.6)"/>
+          <circle cx="60" cy="60" r="56" stroke="#b8920a" stroke-width="0.5" fill="none" stroke-dasharray="2 4"/>
+          <circle cx="60" cy="60" r="44" stroke="#1c1e2c" stroke-width="0.5" fill="none"/>
+          <!-- Text ring (simulated with dashes) -->
+          <circle cx="60" cy="60" r="50" stroke="#b8920a" stroke-width="0.3" fill="none" opacity="0.3"/>
+          <!-- Central field with radii -->
+          <line x1="60" y1="16" x2="60" y2="44" stroke="#1c1e2c" stroke-width="0.5" opacity="0.2"/>
+          <line x1="60" y1="76" x2="60" y2="104" stroke="#1c1e2c" stroke-width="0.5" opacity="0.2"/>
+          <line x1="16" y1="60" x2="44" y2="60" stroke="#1c1e2c" stroke-width="0.5" opacity="0.2"/>
+          <line x1="76" y1="60" x2="104" y2="60" stroke="#1c1e2c" stroke-width="0.5" opacity="0.2"/>
+          <!-- Small diamonds at cardinal crossings -->
+          <polygon points="60,16 62,19 60,22 58,19" fill="#b8920a" opacity="0.6"/>
+          <polygon points="104,60 101,62 98,60 101,58" fill="#b8920a" opacity="0.6"/>
+          <polygon points="60,104 62,101 60,98 58,101" fill="#b8920a" opacity="0.6"/>
+          <polygon points="16,60 19,62 22,60 19,58" fill="#b8920a" opacity="0.6"/>
+          <!-- Central symbol zone -->
+          <circle cx="60" cy="60" r="16" stroke="#b8920a" stroke-width="0.8" fill="rgba(184,146,10,0.07)"/>
+          <text x="60" y="64" font-family="Cinzel, serif" font-size="9" fill="#b8920a" text-anchor="middle" letter-spacing="1">PP</text>
+        </svg>
+        <div class="layout-name" style="margin-top:10px">Emblem Container</div>
+        <div class="layout-note" style="max-width:180px">Circular — text ring, radial spokes, central symbol. Self-sufficient. Used for medallions, seals, chapter ornaments.</div>
+      </div>
+    </div>
+  </div>
+
+  <span class="rule"></span>
+
+
+  <!-- ═══ VI. THE REGISTER ═══ -->
+  <div class="chapter">
+    <div class="chapter-number">VI</div>
+    <h2 class="chapter-title">The Register</h2>
+
+    <p class="body-text">
+      The three modes are not themes — they are registers. Each speaks a different language about the same brand. They share conceptual anchors (gold, crimson, the lemniscate, the paradox) but they address different outputs, different surfaces, and different readers.
+    </p>
+
+    <table class="mode-table" style="margin-top:32px">
+      <thead>
+        <tr>
+          <th>—</th>
+          <th>Dark Mode</th>
+          <th>Light Mode</th>
+          <th>Codex Mode</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Surface</strong></td>
+          <td>#18181c · void</td>
+          <td>#f4f1e8 · ivory</td>
+          <td class="highlight">#f0e8d0 · parchment</td>
+        </tr>
+        <tr>
+          <td><strong>Text</strong></td>
+          <td>#e8d9b0 cream</td>
+          <td>#1f1f23 charcoal</td>
+          <td class="highlight">#1c1e2c ink (blue-shifted)</td>
+        </tr>
+        <tr>
+          <td><strong>Gold</strong></td>
+          <td>#c9a84c · screen gold · dominant heading</td>
+          <td>#c9a84c · screen gold · accent only</td>
+          <td class="highlight">#b8920a · ochre gold · headings + ornament</td>
+        </tr>
+        <tr>
+          <td><strong>Rendering</strong></td>
+          <td>emitted · digital · cinematic</td>
+          <td>emitted · editorial · navigable</td>
+          <td class="highlight">reflected · printed · engraved</td>
+        </tr>
+        <tr>
+          <td><strong>Use</strong></td>
+          <td>UI, apps, screens, digital brand</td>
+          <td>UI, web, documents, light interfaces</td>
+          <td class="highlight">covers, plates, diagrams, artefacts</td>
+        </tr>
+        <tr>
+          <td><strong>Typography body</strong></td>
+          <td>Inter (inferred UI)</td>
+          <td>Inter (inferred UI)</td>
+          <td class="highlight">Cormorant Garamond · generous leading</td>
+        </tr>
+        <tr>
+          <td><strong>Components</strong></td>
+          <td>buttons, cards, badges, nav</td>
+          <td>buttons, cards, badges, nav</td>
+          <td class="highlight">plates, covers, diagram frames, emblems</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ COLOPHON ═══ -->
+  <div class="colophon">
+    <span>Principia Paradoxica · Codex Mode</span>
+    <span>design/design-system-codex.html · v1 · MMXXVI</span>
+  </div>
+
+</div>
+</body>
+</html>

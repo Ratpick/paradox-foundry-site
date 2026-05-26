@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "brand": "Principia Paradoxica / Paradox Foundry — Light Mode",
+    "version": "1.0-light",
+    "date": "2026-04-20",
+    "base_file": "tokens.json",
+    "extraction_source": "Light mode reference image — PP book mark on white/cream background with terracotta + navy wordmark",
+    "adaptation_rule": "Gold (#c9a84c) and Crimson (#8c1a22) preserved as accents only. Body and heading text replaced with dark charcoal. Background replaced with warm ivory. Brand structure unchanged.",
+    "confidence_key": {
+      "confirmed": "Directly visible in reference images",
+      "inferred": "Estimated; verify against source files before production use"
+    }
+  },
+
+  "color": {
+    "bg": {
+      "value": "#f4f1e8",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Warm ivory — consistent with parchment tone in light mode reference image. Not pure white; the warm undertone maintains affinity with the gold palette.",
+      "dark_mode_equiv": "#18181c"
+    },
+    "gold": {
+      "value": "#c9a84c",
+      "confirmed": true,
+      "usage": "Accent ONLY in light mode — marks, borders, section labels, decorative rules. NOT for body or heading text (contrast ratio ~2.3:1 on ivory, insufficient for readable text). Value identical to dark mode.",
+      "contrast_on_bg": "2.3:1 — accent/decoration use only",
+      "dark_mode_equiv": "#c9a84c"
+    },
+    "gold_dark": {
+      "value": "#8a6f1e",
+      "confirmed": false,
+      "inferred": true,
+      "usage": "Legible gold for text-on-light contexts — badge labels, outlined button text, metadata. ~4.3:1 contrast on ivory.",
+      "contrast_on_bg": "~4.3:1 — passes AA for large/bold text",
+      "dark_mode_equiv": "#c9a84c (was used as text color in dark mode)"
+    },
+    "crimson": {
+      "value": "#8c1a22",
+      "confirmed": true,
+      "usage": "Preserved from dark mode unchanged. Excellent contrast on ivory (~9.5:1 — passes AAA). Accent elements, split mark, crimson buttons, editorial emphasis.",
+      "contrast_on_bg": "~9.5:1 — passes AAA",
+      "dark_mode_equiv": "#8c1a22"
+    },
+    "terracotta": {
+      "value": "#c4622a",
+      "confirmed": true,
+      "source": "Light mode reference image — 'Principia' wordmark uses this warm burnt orange in the white-background brand variant",
+      "usage": "Optional display color for 'Principia' brand name in light mode contexts. Warm, authoritative, retains the heat of gold without being gold. Contrast on ivory: ~4.8:1."
+    },
+    "navy": {
+      "value": "#1c2845",
+      "confirmed": true,
+      "source": "Light mode reference image — 'PARADOXICA' wordmark uses this deep slate navy in the white-background brand variant",
+      "usage": "Optional display heading color — alternative to pure charcoal for Cinzel caps. Adds depth and distinction. Contrast on ivory: ~14:1."
+    },
+    "surface": {
+      "value": "#ede9dc",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Card and panel surface — slightly darker than bg, maintains ivory warmth.",
+      "dark_mode_equiv": "#222228"
+    },
+    "surface_hi": {
+      "value": "#e6e0d0",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Second-level raised surface for nested content.",
+      "dark_mode_equiv": "#2a2a32"
+    },
+    "border": {
+      "value": "#d4ccb8",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Warm tan border — harmonises with ivory and gold. Visible but not harsh.",
+      "dark_mode_equiv": "#3a3a44"
+    },
+    "border_gold": {
+      "value": "rgba(201, 168, 76, 0.45)",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Gold-tinted border for accented containers in light mode. Use at 45% opacity to stay readable without overwhelming.",
+      "dark_mode_equiv": "#4a3f22"
+    },
+    "text": {
+      "value": "#1f1f23",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Primary text — dark charcoal. ~20:1 contrast on ivory. Replaces gold as the dominant heading and body text color.",
+      "contrast_on_bg": "~20:1 — passes AAA",
+      "dark_mode_equiv": "#e8d9b0"
+    },
+    "text_dim": {
+      "value": "#4a4540",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Secondary body text — warm dark grey.",
+      "contrast_on_bg": "~9:1 — passes AAA",
+      "dark_mode_equiv": "#b0a080"
+    },
+    "muted": {
+      "value": "#8a7e68",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Muted warm tone for labels and metadata.",
+      "contrast_on_bg": "~3.2:1 — use for non-critical labels only",
+      "dark_mode_equiv": "#6a5e42"
+    },
+    "shadow_soft": {
+      "value": "rgba(31, 31, 35, 0.07)",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Subtle card shadow for depth on light surfaces. Not applicable in dark mode.",
+      "dark_mode_equiv": null
+    },
+    "shadow_medium": {
+      "value": "rgba(31, 31, 35, 0.13)",
+      "confirmed": false,
+      "inferred": true,
+      "note": "Medium shadow for elevated elements (modals, popovers).",
+      "dark_mode_equiv": null
+    }
+  },
+
+  "unchanged_from_dark_mode": {
+    "note": "These values are identical in both modes — they are the brand anchors, not surface colors.",
+    "tokens": [
+      "gold (#c9a84c) — role changes (text → accent), value unchanged",
+      "crimson (#8c1a22)",
+      "gold_light (#d4af37)",
+      "gold_muted (#7a6840)",
+      "crimson_hi (#b02030)",
+      "all typography families",
+      "letter spacing (0.18em–0.22em on wordmarks)",
+      "border radius (4px / 8px)",
+      "tagline: 'Creating Reality from the Unbelievable'",
+      "brand family structure",
+      "all motif descriptions"
+    ]
+  },
+
+  "typography_light": {
+    "display_color": {
+      "value": "#1f1f23",
+      "note": "In light mode, Cinzel headings use dark charcoal as primary. Gold reserved for section labels and accent marks only."
+    },
+    "display_terracotta_option": {
+      "value": "#c4622a",
+      "confirmed": true,
+      "note": "Confirmed from light mode reference image. Alternative for 'Principia' display name only — warm, authoritative."
+    },
+    "display_navy_option": {
+      "value": "#1c2845",
+      "confirmed": true,
+      "note": "Confirmed from light mode reference image. Alternative for 'PARADOXICA' or section headings — deep and editorial."
+    },
+    "all_families_unchanged": true
+  },
+
+  "background_pattern_light": {
+    "type": "dot grid",
+    "color": "rgba(201, 168, 76, 0.12)",
+    "size": "28px",
+    "note": "Dot grid at low opacity — more appropriate for light mode than the diagonal hatch used in dark mode. Maintains gold brand presence without visual noise."
+  }
+}
