@@ -28,8 +28,9 @@
   }
 
   html, body {
-    height: 100%;
-    overflow: hidden;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
     background: var(--sh-bg);
     font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
     color: var(--sh-text);
@@ -39,8 +40,8 @@
   .shell {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow: visible;
   }
 
   /* ─── Top bar ───────────────────────────────────────────────────── */
@@ -183,31 +184,39 @@
 
   /* ─── Iframe stage ───────────────────────────────────────────────── */
   .iframe-stage {
-    flex: 1 1 0;
+    flex: 0 0 auto;
     position: relative;
-    overflow: hidden;
+    overflow: visible;
+    min-height: calc(100vh - var(--sh-head-height) - var(--sh-strip-height));
     background: var(--sh-bg);
   }
 
-  /* Each slot stacks full-size; only the visible one is opaque */
+  /* Only the active slot is displayed, so the browser page can scroll it. */
   .frame-slot {
-    position: absolute;
-    inset: 0;
-    width: 100%; height: 100%;
+    display: none;
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - var(--sh-head-height) - var(--sh-strip-height));
+  }
+  .frame-slot.active {
+    display: block;
   }
 
   .register-frame {
-    position: absolute;
-    inset: 0; width: 100%; height: 100%;
+    display: none;
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - var(--sh-head-height) - var(--sh-strip-height));
+    height: calc(100vh - var(--sh-head-height) - var(--sh-strip-height));
     border: none;
-    opacity: 0; pointer-events: none;
+    opacity: 1;
+    pointer-events: auto;
     transition: opacity 0.32s ease;
     background: transparent;
     z-index: 1;
   }
   .register-frame.visible {
-    opacity: 1;
-    pointer-events: auto;
+    display: block;
   }
 
   /* ─── Fallback panel (shown when load fails) ─────────────────────── */
@@ -225,7 +234,9 @@
     opacity: 1; pointer-events: auto;
   }
   .frame-slot.frame-error .register-frame {
-    opacity: 0; pointer-events: none;
+    display: none;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .fallback-inner {
@@ -339,6 +350,12 @@
     <div class="shell-meta">
       <span class="meta-badge">2026 · Paradox Foundry</span>
       <!-- Relative paths — safe under any host or sub-path -->
+      <a class="meta-link" href="design-system.html" target="_blank"
+         rel="noopener" title="Open Dark Mode reference in new tab">Dark ↗</a>
+      <a class="meta-link" href="design-system-light.html" target="_blank"
+         rel="noopener" title="Open Light Mode reference in new tab">Light ↗</a>
+      <a class="meta-link" href="design-system-codex.html" target="_blank"
+         rel="noopener" title="Open Codex Mode reference in new tab">Codex ↗</a>
       <a class="meta-link" href="design-system-toggle.html" target="_blank"
          rel="noopener" title="Open dark/light toggle page in new tab">Toggle ↗</a>
       <a class="meta-link" href="codex-sample-plate.html" target="_blank"
@@ -359,7 +376,7 @@
   <main class="iframe-stage" role="main">
 
     <!-- Dark register -->
-    <div class="frame-slot" id="slot-dark">
+    <div class="frame-slot active" id="slot-dark">
       <div class="frame-fallback" id="fb-dark" role="alert" aria-live="assertive">
         <div class="fallback-inner">
           <span class="fb-glyph" aria-hidden="true">∞</span>
@@ -449,6 +466,35 @@
   const shell   = document.querySelector('.shell');
   const tabs    = document.querySelectorAll('.mode-btn');
   const stripEl = document.getElementById('strip-text');
+  const minFrameHeight = () => Math.max(
+    360,
+    window.innerHeight -
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sh-head-height')) -
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sh-strip-height'))
+  );
+
+  function resizeFrame(iframe) {
+    if (!iframe) return;
+
+    try {
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      const html = doc.documentElement;
+      const body = doc.body;
+      const contentHeight = Math.max(
+        html ? html.scrollHeight : 0,
+        body ? body.scrollHeight : 0,
+        minFrameHeight()
+      );
+
+      iframe.style.height = `${contentHeight}px`;
+    } catch (e) {
+      iframe.style.height = `${minFrameHeight()}px`;
+    }
+  }
+
+  function resizeActiveFrame() {
+    resizeFrame(document.querySelector('.register-frame.visible'));
+  }
 
   /* ── Load-error detection ─────────────────────────────────────────
      For same-origin iframes we can inspect contentDocument on load.
@@ -482,7 +528,10 @@
   }
 
   document.querySelectorAll('.register-frame').forEach(iframe => {
-    iframe.addEventListener('load', () => checkFrameLoad(iframe));
+    iframe.addEventListener('load', () => {
+      checkFrameLoad(iframe);
+      resizeFrame(iframe);
+    });
   });
 
   /* ── Tab activation ───────────────────────────────────────────────── */
@@ -503,13 +552,20 @@
       frame.classList.toggle('visible', on);
     });
 
+    document.querySelectorAll('.frame-slot').forEach(slot => {
+      const on = slot.id === `slot-${mode}`;
+      slot.classList.toggle('active', on);
+    });
+
     const info = MODES[mode];
     stripEl.innerHTML = `${info.desc}<em>${info.detail}</em>`;
 
     try { localStorage.setItem(STORAGE_KEY, mode); } catch (_) {}
+    requestAnimationFrame(resizeActiveFrame);
   }
 
   tabs.forEach(btn => btn.addEventListener('click', () => activate(btn.dataset.mode)));
+  window.addEventListener('resize', resizeActiveFrame);
 
   /* Arrow-key navigation within the tab list */
   document.querySelector('.mode-nav').addEventListener('keydown', e => {

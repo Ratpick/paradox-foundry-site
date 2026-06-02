@@ -222,15 +222,15 @@ const EngagePage: React.FC<EngagePageProps> = () => {
 
   // Simple Language Selector Component
   const LanguageSelector = () => (
-    <div className="fixed top-4 right-4 z-50 bg-neutral-900/80 backdrop-blur-sm rounded-full p-2 flex space-x-2 border border-amber-400/20">
+    <div className="fixed top-4 right-4 z-50 bg-brand-surface/80 backdrop-blur-sm rounded-full p-2 flex space-x-2 border border-brand-border-gold/60">
       {(['en', 'fr', 'es', 'ar'] as const).map((lang) => (
         <button
           key={lang}
           onClick={() => setCurrentLang(lang)}
           className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium transition-colors ${
             currentLang === lang
-              ? 'bg-amber-400 text-neutral-900 font-bold'
-              : 'text-gray-300 hover:text-white hover:bg-amber-400/20'
+              ? 'bg-brand-action text-brand-action-text font-bold'
+              : 'text-brand-text-dim hover:text-brand-action-text hover:bg-brand-action/20'
           }`}
           aria-label={`Switch to ${lang.toUpperCase()}`}
         >
@@ -243,14 +243,14 @@ const EngagePage: React.FC<EngagePageProps> = () => {
   // Styling for the page when it's not yet mounted
   if (!isMounted) {
     return (
-      <div className="min-h-screen bg-neutral-950 flex items-center justify-center">
-        <div className="animate-pulse text-amber-400">Loading...</div>
+      <div className="min-h-screen bg-brand-bg flex items-center justify-center">
+        <div className="animate-pulse text-brand-heading">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-gray-200 font-inter antialiased">
+    <div className="min-h-screen bg-brand-bg text-brand-text font-inter antialiased">
       <Head>
         <title>{t(engagePageContent.metaTitle)}</title>
         <meta name="description" content={t(engagePageContent.heroIntro)} />
@@ -258,10 +258,10 @@ const EngagePage: React.FC<EngagePageProps> = () => {
       </Head>
       <main className="max-w-6xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
         <header className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 text-amber-400">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 text-brand-heading">
             {t(engagePageContent.heroHeadline)}
           </h1>
-          <p className="text-xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-brand-text max-w-3xl mx-auto leading-relaxed">
             {t(engagePageContent.heroIntro)}
           </p>
         </header>
@@ -271,17 +271,17 @@ const EngagePage: React.FC<EngagePageProps> = () => {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-12">
           
           {/* Collaboration Section */}
-          <div className="bg-neutral-900/80 backdrop-blur-sm rounded-xl p-8 border border-amber-400/20 hover:border-amber-400/40 transition-all duration-300">
-            <h2 className="text-2xl font-bold text-amber-400 mb-4">
+          <div className="bg-brand-surface/80 backdrop-blur-sm rounded-xl p-8 border border-brand-border-gold/60 hover:border-brand-border-gold/80 transition-all duration-300">
+            <h2 className="text-2xl font-bold text-brand-heading mb-4">
               {t(engagePageContent.collaboration.title)}
             </h2>
-            <p className="mb-6 text-gray-200 leading-relaxed">
+            <p className="mb-6 text-brand-text leading-relaxed">
               {t(engagePageContent.collaboration.description)}
             </p>
             {engagePageContent.collaboration.cta && (
               <a 
                 href={tLink(engagePageContent.collaboration.cta).href} 
-                className="inline-flex items-center px-6 py-3 bg-amber-400 hover:bg-amber-300 text-neutral-900 font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-amber-400/20"
+                className="inline-flex items-center px-6 py-3 bg-brand-action hover:bg-brand-action-hover text-brand-action-text font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-brand-action/20"
               >
                 {tLink(engagePageContent.collaboration.cta).text}
               </a>
@@ -289,17 +289,17 @@ const EngagePage: React.FC<EngagePageProps> = () => {
           </div>
 
           {/* Careers Section */}
-          <div className="bg-neutral-900/80 backdrop-blur-sm rounded-xl p-8 border border-amber-400/20 hover:border-amber-400/40 transition-all duration-300">
-            <h2 className="text-2xl font-bold text-amber-400 mb-4">
+          <div className="bg-brand-surface/80 backdrop-blur-sm rounded-xl p-8 border border-brand-border-gold/60 hover:border-brand-border-gold/80 transition-all duration-300">
+            <h2 className="text-2xl font-bold text-brand-heading mb-4">
               {t(engagePageContent.careers.title)}
             </h2>
-            <p className="mb-6 text-gray-200 leading-relaxed">
+            <p className="mb-6 text-brand-text leading-relaxed">
               {t(engagePageContent.careers.description)}
             </p>
             {engagePageContent.careers.cta && (
               <a 
                 href={tLink(engagePageContent.careers.cta).href} 
-                className="inline-flex items-center px-6 py-3 bg-amber-400 hover:bg-amber-300 text-neutral-900 font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-amber-400/20"
+                className="inline-flex items-center px-6 py-3 bg-brand-action hover:bg-brand-action-hover text-brand-action-text font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-brand-action/20"
               >
                 {tLink(engagePageContent.careers.cta).text}
               </a>
@@ -307,17 +307,17 @@ const EngagePage: React.FC<EngagePageProps> = () => {
           </div>
 
           {/* Open Contribution Section */}
-          <div className="bg-neutral-900/80 backdrop-blur-sm rounded-xl p-8 border border-amber-400/20 hover:border-amber-400/40 transition-all duration-300">
-            <h2 className="text-2xl font-bold text-amber-400 mb-4">
+          <div className="bg-brand-surface/80 backdrop-blur-sm rounded-xl p-8 border border-brand-border-gold/60 hover:border-brand-border-gold/80 transition-all duration-300">
+            <h2 className="text-2xl font-bold text-brand-heading mb-4">
               {t(engagePageContent.openContribution.title)}
             </h2>
-            <p className="mb-6 text-gray-200 leading-relaxed">
+            <p className="mb-6 text-brand-text leading-relaxed">
               {t(engagePageContent.openContribution.description)}
             </p>
             {engagePageContent.openContribution.cta && (
               <a 
                 href={tLink(engagePageContent.openContribution.cta).href} 
-                className="inline-flex items-center px-6 py-3 bg-amber-400 hover:bg-amber-300 text-neutral-900 font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-amber-400/20"
+                className="inline-flex items-center px-6 py-3 bg-brand-action hover:bg-brand-action-hover text-brand-action-text font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-brand-action/20"
               >
                 {tLink(engagePageContent.openContribution.cta).text}
               </a>
@@ -325,18 +325,18 @@ const EngagePage: React.FC<EngagePageProps> = () => {
           </div>
 
           {/* Contact Section */}
-          <div className="bg-neutral-900/80 backdrop-blur-sm rounded-xl p-8 border border-amber-400/20 hover:border-amber-400/40 transition-all duration-300">
-            <h2 className="text-2xl font-bold text-amber-400 mb-4">
+          <div className="bg-brand-surface/80 backdrop-blur-sm rounded-xl p-8 border border-brand-border-gold/60 hover:border-brand-border-gold/80 transition-all duration-300">
+            <h2 className="text-2xl font-bold text-brand-heading mb-4">
               {t(engagePageContent.contact.title)}
             </h2>
-            <p className="mb-6 text-gray-200 leading-relaxed">
+            <p className="mb-6 text-brand-text leading-relaxed">
               {t(engagePageContent.contact.description)}
             </p>
             <div className="space-y-4">
               <p>
                 <a 
                   href={tLink(engagePageContent.contact.email).href} 
-                  className="text-amber-400 hover:text-amber-300 inline-flex items-center transition-colors"
+                  className="text-brand-heading hover:text-brand-heading inline-flex items-center transition-colors"
                 >
                   <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -347,7 +347,7 @@ const EngagePage: React.FC<EngagePageProps> = () => {
               {engagePageContent.contact.github && (
                 <a 
                   href={tLink(engagePageContent.contact.github).href}
-                  className="inline-flex items-center px-6 py-3 bg-amber-400 hover:bg-amber-300 text-neutral-900 font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-amber-400/20"
+                  className="inline-flex items-center px-6 py-3 bg-brand-action hover:bg-brand-action-hover text-brand-action-text font-medium rounded-md transition-all duration-200 hover:shadow-lg hover:shadow-brand-action/20"
                   target={engagePageContent.contact.github.isExternal ? "_blank" : undefined}
                   rel={engagePageContent.contact.github.isExternal ? "noopener noreferrer" : undefined}
                 >
@@ -361,11 +361,11 @@ const EngagePage: React.FC<EngagePageProps> = () => {
           </div>
 
           {/* Whitepapers/Docs Section */}
-          <div className="bg-neutral-900/80 backdrop-blur-sm rounded-xl p-8 border border-amber-400/20 hover:border-amber-400/40 transition-all duration-300 md:col-span-2">
-            <h2 className="text-2xl font-bold text-amber-400 mb-4">
+          <div className="bg-brand-surface/80 backdrop-blur-sm rounded-xl p-8 border border-brand-border-gold/60 hover:border-brand-border-gold/80 transition-all duration-300 md:col-span-2">
+            <h2 className="text-2xl font-bold text-brand-heading mb-4">
               {t(engagePageContent.whitepapers.title)}
             </h2>
-            <p className="mb-6 text-gray-200 leading-relaxed">
+            <p className="mb-6 text-brand-text leading-relaxed">
               {t(engagePageContent.whitepapers.description)}
             </p>
             <ul className="space-y-4">
@@ -375,9 +375,9 @@ const EngagePage: React.FC<EngagePageProps> = () => {
                     href={tLink(item).href}
                     target={item.isExternal ? "_blank" : undefined}
                     rel={item.isExternal ? "noopener noreferrer" : undefined}
-                    className="text-amber-400 hover:text-amber-300 inline-flex items-center transition-colors group"
+                    className="text-brand-heading hover:text-brand-heading inline-flex items-center transition-colors group"
                   >
-                    <svg className="w-5 h-5 mr-2 text-amber-400 group-hover:text-amber-300 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <svg className="w-5 h-5 mr-2 text-brand-heading group-hover:text-brand-heading transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span className="group-hover:underline">{tLink(item).text}</span>
@@ -389,8 +389,8 @@ const EngagePage: React.FC<EngagePageProps> = () => {
         </div>
 
         {/* Footer Vibe Tag */}
-        <footer className="text-center py-16 mt-12 md:mt-20 border-t border-amber-400/10">
-          <p className="text-sm text-amber-400/60 italic">
+        <footer className="text-center py-16 mt-12 md:mt-20 border-t border-brand-border-gold/40">
+          <p className="text-sm text-brand-link/60 italic">
             {t(engagePageContent.vibeTag)}
           </p>
         </footer>

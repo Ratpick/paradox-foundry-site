@@ -1,10 +1,9 @@
-// src/components/NavBar.tsx
-
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { languageOptions } from '../utils/i18n';
 import { LocalizedContent } from '../types/i18n';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useTheme } from '../contexts/ThemeContext';
 
 type NavLink = {
   name: LocalizedContent;
@@ -71,28 +70,18 @@ const navLinks: NavLink[] = [
 
 const NavBar = () => {
   const { currentLanguage, setCurrentLanguage } = useLanguage();
-  const [isClient, setIsClient] = useState(false);
-
-  // Set client-side flag to handle SSR hydration
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
+  const { theme, toggleTheme } = useTheme();
 
   // Helper function to get translated text
   const t = (content: LocalizedContent): string => {
     return content[currentLanguage] || content.en || '';
   };
 
-  // Don't render anything during SSR to avoid hydration mismatch
-  if (!isClient) {
-    return null;
-  }
-
   return (
-    <nav className="sticky top-0 z-50 w-full bg-neutral-950 bg-opacity-95 backdrop-blur-sm shadow-lg py-4 px-6 sm:px-8 lg:px-12">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
+    <nav className="sticky top-0 z-50 w-full bg-brand-bg/95 backdrop-blur-sm shadow-lg border-b border-brand-border-gold/40 py-4 px-6 sm:px-8 lg:px-12 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
         {/* Logo */}
-        <Link href="/" className="text-3xl font-bold text-amber-400 hover:text-amber-300 transition-colors">
+        <Link href="/" className="text-3xl font-bold text-brand-heading hover:text-brand-link-hover transition-colors">
           Paradox Foundry
         </Link>
 
@@ -102,18 +91,29 @@ const NavBar = () => {
             <Link 
               key={link.href} 
               href={link.href} 
-              className="text-lg font-medium text-amber-300 hover:text-amber-100 relative group"
+              className="text-lg font-medium text-brand-heading hover:text-brand-text relative group transition-colors"
             >
               {t(link.name)}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-amber-500 transition-all duration-300 group-hover:w-full"></span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-action transition-all duration-300 group-hover:w-full"></span>
             </Link>
           ))}
         </div>
 
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="flex items-center gap-2 rounded-full border border-brand-border-gold/70 bg-brand-surface/80 px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-brand-link transition-colors hover:border-brand-action hover:text-brand-link-hover"
+          aria-pressed={theme === 'light'}
+          aria-label="Toggle light mode"
+        >
+          <span className={`h-3 w-3 rounded-full border border-brand-action transition-colors ${theme === 'light' ? 'bg-brand-action' : 'bg-transparent'}`}></span>
+          {theme === 'light' ? 'Light' : 'Dark'}
+        </button>
+
         {/* Language selector is intentionally dormant pending a dedicated i18n repair pass. */}
         <div className="relative group hidden">
           <button
-            className="flex items-center px-4 py-2 bg-neutral-800 text-amber-200 rounded-full text-sm font-medium hover:bg-neutral-700 transition-colors"
+            className="flex items-center px-4 py-2 bg-brand-raised text-brand-text-dim rounded-full text-sm font-medium hover:bg-brand-surface transition-colors"
             aria-haspopup="true"
             aria-expanded="true"
           >
@@ -122,15 +122,15 @@ const NavBar = () => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
-          <div className="absolute right-0 mt-2 w-32 bg-neutral-800 rounded-lg shadow-xl py-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+          <div className="absolute right-0 mt-2 w-32 bg-brand-raised rounded-lg shadow-xl py-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
             {languageOptions.map((option) => (
               <button
                 key={option.value}
                 onClick={() => setCurrentLanguage(option.value)}
                 className={`block w-full text-left px-4 py-2 text-sm ${
                   currentLanguage === option.value 
-                    ? 'bg-amber-700 text-white' 
-                    : 'text-amber-100 hover:bg-neutral-700'
+                    ? 'bg-brand-action text-brand-action-text' 
+                    : 'text-brand-text hover:bg-brand-surface'
                 }`}
                 dir={option.dir}
               >

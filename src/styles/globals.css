@@ -2,6 +2,101 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root,
+  html[data-theme="dark"] {
+    --pf-bg: #18181c;
+    --pf-bg-rgb: 24 24 28;
+    --pf-surface: #222228;
+    --pf-surface-rgb: 34 34 40;
+    --pf-surface-hi: #2a2a32;
+    --pf-surface-hi-rgb: 42 42 50;
+    --pf-border: #3a3a44;
+    --pf-border-rgb: 58 58 68;
+    --pf-border-gold: #4a3f22;
+    --pf-border-gold-rgb: 74 63 34;
+    --pf-text: #e8d9b0;
+    --pf-text-rgb: 232 217 176;
+    --pf-text-dim: #b0a080;
+    --pf-text-dim-rgb: 176 160 128;
+    --pf-muted: #6a5e42;
+    --pf-muted-rgb: 106 94 66;
+    --pf-heading: #c9a84c;
+    --pf-heading-rgb: 201 168 76;
+    --pf-link: #c9a84c;
+    --pf-link-rgb: 201 168 76;
+    --pf-link-hover: #d4af37;
+    --pf-link-hover-rgb: 212 175 55;
+    --pf-action: #c9a84c;
+    --pf-action-rgb: 201 168 76;
+    --pf-action-hover: #d4af37;
+    --pf-action-hover-rgb: 212 175 55;
+    --pf-action-text: #18181c;
+    --pf-action-text-rgb: 24 24 28;
+    --pf-gold: #c9a84c;
+    --pf-gold-rgb: 201 168 76;
+    --pf-crimson: #8c1a22;
+    --pf-crimson-rgb: 140 26 34;
+    --pf-ivory: #f4f1e8;
+    --pf-ivory-rgb: 244 241 232;
+    --pf-charcoal: #1f1f23;
+    --pf-charcoal-rgb: 31 31 35;
+    --pf-codex-paper-rgb: 240 232 208;
+    --pf-codex-ink-rgb: 28 30 44;
+    --pf-codex-gold-rgb: 184 146 10;
+    --pf-codex-crimson-rgb: 124 26 32;
+  }
+
+  html[data-theme="light"] {
+    --pf-bg: #f4f1e8;
+    --pf-bg-rgb: 244 241 232;
+    --pf-surface: #ede9dc;
+    --pf-surface-rgb: 237 233 220;
+    --pf-surface-hi: #e6e0d0;
+    --pf-surface-hi-rgb: 230 224 208;
+    --pf-border: #d4ccb8;
+    --pf-border-rgb: 212 204 184;
+    --pf-border-gold: #c9a84c;
+    --pf-border-gold-rgb: 201 168 76;
+    --pf-text: #1f1f23;
+    --pf-text-rgb: 31 31 35;
+    --pf-text-dim: #4a4540;
+    --pf-text-dim-rgb: 74 69 64;
+    --pf-muted: #8a7e68;
+    --pf-muted-rgb: 138 126 104;
+    --pf-heading: #1f1f23;
+    --pf-heading-rgb: 31 31 35;
+    --pf-link: #8a6f1e;
+    --pf-link-rgb: 138 111 30;
+    --pf-link-hover: #8c1a22;
+    --pf-link-hover-rgb: 140 26 34;
+    --pf-action: #8c1a22;
+    --pf-action-rgb: 140 26 34;
+    --pf-action-hover: #b02030;
+    --pf-action-hover-rgb: 176 32 48;
+    --pf-action-text: #f4f1e8;
+    --pf-action-text-rgb: 244 241 232;
+  }
+
+  html {
+    background: var(--pf-bg);
+  }
+
+  body {
+    background: var(--pf-bg);
+    color: var(--pf-text);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .pf-prose strong,
+  .pf-prose em,
+  .pf-prose code {
+    color: rgb(var(--pf-heading-rgb));
+  }
+}
+
 /* Custom Animations for Paradox Foundry */
 @keyframes fadeInDown {
   from {

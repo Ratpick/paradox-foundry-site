@@ -6,7 +6,6 @@ import Link from 'next/link';
 
 const Ecosystem: React.FC = () => {
   const currentLanguage: 'en' | 'fr' | 'es' | 'ar' = 'en';
-  const isDarkMode = true; // Default to dark mode
 
   // Helper to get translated content (simplified for static content)
   const getTranslated = (textObject: { en: string; fr?: string; es?: string; ar?: string; }) => {
@@ -29,8 +28,7 @@ const Ecosystem: React.FC = () => {
       bubble.style.top = Math.random() * 100 + '%';
       bubble.style.left = Math.random() * 100 + '%';
       bubble.style.animationDelay = Math.random() * 6 + 's';
-      // Apply color based on theme (conceptual for now, or use Tailwind classes)
-      bubble.style.backgroundColor = isDarkMode ? 'rgba(147, 51, 234, 0.5)' : 'rgba(109, 40, 217, 0.5)'; // purple-500 equivalent
+      bubble.style.backgroundColor = 'rgb(var(--pf-link-rgb))';
 
       document.body.appendChild(bubble);
 
@@ -41,7 +39,7 @@ const Ecosystem: React.FC = () => {
 
     const interval = setInterval(createThoughtBubble, 3000); // Create a new bubble every 3 seconds
     return () => clearInterval(interval); // Cleanup on unmount
-  }, [isDarkMode]); // Re-run if dark mode changes to update bubble colors
+  }, []);
 
   // English is fixed for this stabilisation pass.
   const dirAttribute = 'ltr';
@@ -66,9 +64,9 @@ const Ecosystem: React.FC = () => {
       </Head>
 
       {/* Main container with theme-dependent styles */}
-      <div className={`min-h-screen ${isDarkMode ? 'bg-neutral-950 text-amber-400' : 'bg-fafafa text-2c2c2c'} font-inter antialiased flex flex-col`} dir={dirAttribute}>
+      <div className="min-h-screen bg-brand-bg text-brand-text font-inter antialiased flex flex-col" dir={dirAttribute}>
         {/* Vibe Principle/Paradox Tagging */}
-        <div className="absolute top-28 right-8 z-20 text-neutral-600 text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 hidden md:block" title={getTranslated({ en: "Current Principle", fr: "Principe Actuel", es: "Principio Actual", ar: "المبدأ الحالي" })}>
+        <div className="absolute top-28 right-8 z-20 text-brand-muted text-sm opacity-0 hover:opacity-100 transition-opacity duration-300 hidden md:block" title={getTranslated({ en: "Current Principle", fr: "Principe Actuel", es: "Principio Actual", ar: "المبدأ الحالي" })}>
           {vibePrinciple}
         </div>
 
@@ -76,10 +74,10 @@ const Ecosystem: React.FC = () => {
 
           {/* Hero Section: The Simulacrum Constellation */}
           <section className="relative flex flex-col items-center justify-center text-center py-24 mb-16 overflow-hidden">
-            <div className="absolute inset-0 z-0 bg-gradient-to-br from-neutral-950/20 to-violet-900/40 opacity-70"></div>
+            <div className="absolute inset-0 z-0 bg-gradient-to-br from-brand-bg/20 to-brand-surface/40 opacity-70"></div>
 
             <div className="relative z-10 max-w-6xl mx-auto space-y-6">
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-amber-300 drop-shadow-lg animate-fade-in-down">
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-brand-heading drop-shadow-lg animate-fade-in-down">
                 {getTranslated({
                   en: "The Simulacrum Constellation",
                   fr: "La Constellation du Simulacre",
@@ -87,7 +85,7 @@ const Ecosystem: React.FC = () => {
                   ar: "كوكبة المحاكاة"
                 })}
               </h1>
-              <p className="text-xl sm:text-2xl lg:text-3xl font-medium text-amber-200 italic animate-fade-in-up">
+              <p className="text-xl sm:text-2xl lg:text-3xl font-medium text-brand-text-dim italic animate-fade-in-up">
                 {getTranslated({
                   en: "Creating Reality from the Unbelievable: An Interconnected Web of Existence.",
                   fr: "Créer la Réalité à partir de l'Incroyable : Une Toile Interconnectée de l'Existence.",
@@ -97,8 +95,8 @@ const Ecosystem: React.FC = () => {
               </p>
 
               {/* Placeholder for the D3.js Collapsible Cluster Diagram */}
-              <div className="relative w-full aspect-[16/9] mt-12 bg-neutral-900 border border-amber-800 rounded-xl flex items-center justify-center overflow-hidden shadow-2xl">
-                <svg id="simulacrum-diagram-static" className="w-full h-full text-amber-500 opacity-80" viewBox="0 0 1000 600">
+              <div className="relative w-full aspect-[16/9] mt-12 bg-brand-surface border border-brand-border-gold rounded-xl flex items-center justify-center overflow-hidden shadow-2xl">
+                <svg id="simulacrum-diagram-static" className="w-full h-full text-brand-link opacity-80" viewBox="0 0 1000 600">
                   {/* Basic conceptual nodes and links for a dendrogram/cluster */}
                   {/* Root Node: Simulacrum Paradoxicum */}
                   <circle cx="500" cy="300" r="35" fill="currentColor" opacity="0.7" className="animate-pulse"></circle>
@@ -155,7 +153,7 @@ const Ecosystem: React.FC = () => {
                   </text>
 
                   {/* General Placeholder Text for Dynamism */}
-                  <text x="50%" y="50%" fill={isDarkMode ? "#d4af37" : "#2c2c2c"} fontSize="24" textAnchor="middle" dominantBaseline="middle" className="pointer-events-none opacity-20">
+                  <text x="50%" y="50%" fill="currentColor" fontSize="24" textAnchor="middle" dominantBaseline="middle" className="pointer-events-none opacity-20">
                     {getTranslated({
                       en: "[Interactive Simulacrum Model - D3.js Integration Here]",
                       fr: "[Modèle Simulacre Interactif - Intégration D3.js Ici]",
@@ -164,7 +162,7 @@ const Ecosystem: React.FC = () => {
                     })}
                   </text>
                 </svg>
-                <p className={`absolute bottom-4 ${isDarkMode ? 'text-neutral-500' : 'text-neutral-600'} text-sm`}>
+                <p className="absolute bottom-4 text-brand-muted text-sm">
                   {getTranslated({
                     en: "*Conceptual Map. Dynamic rendering to follow.",
                     fr: "*Carte Conceptuelle. Rendu dynamique à venir.",
@@ -174,7 +172,7 @@ const Ecosystem: React.FC = () => {
                 </p>
               </div>
 
-              <p className="text-lg sm:text-xl lg:text-2xl font-light text-amber-100 mt-8 animate-fade-in-up delay-100">
+              <p className="text-lg sm:text-xl lg:text-2xl font-light text-brand-text mt-8 animate-fade-in-up delay-100">
                 {getTranslated({
                   en: "Every thread woven, every idea manifested, springs from the recursive dance of the Simulacrum. A living constellation of purpose.",
                   fr: "Chaque fil tissé, chaque idée manifestée, jaillit de la danse récursive du Simulacre. Une constellation vivante de sens.",
@@ -185,13 +183,13 @@ const Ecosystem: React.FC = () => {
             </div>
           </section>
 
-          <section className={`max-w-4xl mx-auto mb-16 rounded-lg border p-4 text-sm leading-relaxed ${isDarkMode ? 'border-amber-400/30 bg-neutral-900/70 text-amber-100' : 'border-blue-900/20 bg-white text-blue-950'}`}>
+          <section className="max-w-4xl mx-auto mb-16 rounded-lg border border-brand-border-gold/70 bg-brand-surface/70 p-4 text-sm leading-relaxed text-brand-text">
             This page is retained as historical and conceptual ecosystem material. DAO IZM, MHCIC Solar First, and related structures should not be read as current operating entities or present legal status.
           </section>
 
           {/* Core Pillars: Beings of the Ecosystem */}
           <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <h2 className="text-4xl font-semibold text-amber-400 text-center mb-16 animate-fade-in-up">
+            <h2 className="text-4xl font-semibold text-brand-heading text-center mb-16 animate-fade-in-up">
               {getTranslated({
                 en: "The Beings of the Constellation",
                 fr: "Les Êtres de la Constellation",
@@ -201,10 +199,10 @@ const Ecosystem: React.FC = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
               {/* Module 1: Principia Paradoxica */}
-              <div className={`border p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-100 ${isDarkMode ? 'bg-neutral-900 border-amber-800' : 'bg-white border-blue-200'}`}>
-                <div className={`${isDarkMode ? 'text-amber-500' : 'text-amber-700'} text-6xl mb-6`}>🌌</div> {/* Icon Placeholder */}
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>Principia Paradoxica</h3>
-                <p className={`text-lg leading-relaxed mb-4 flex-grow ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+              <div className="border border-brand-border-gold bg-brand-surface p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-100">
+                <div className="text-brand-link text-6xl mb-6">🌌</div> {/* Icon Placeholder */}
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">Principia Paradoxica</h3>
+                <p className="text-lg leading-relaxed mb-4 flex-grow text-brand-text">
                   {getTranslated({
                     en: "The creative flagship, the lunar engine driving new realities and yielding unforeseen possibilities for spin-offs. A narrative force of primal separation and blessing.",
                     fr: "Le vaisseau amiral créatif, le moteur lunaire qui génère de nouvelles réalités et des possibilités inattendues de spin-offs. Une force narrative de séparation primordiale et de bénédiction.",
@@ -214,17 +212,17 @@ const Ecosystem: React.FC = () => {
                 </p>
                 <Link 
                   href="/principia" 
-                  className={`mt-auto px-6 py-3 font-semibold rounded-full hover:scale-105 transition-transform no-underline ${isDarkMode ? 'bg-amber-500 text-neutral-950 hover:bg-amber-600' : 'bg-blue-500 text-white hover:bg-blue-600'}`}
+                  className="mt-auto px-6 py-3 font-semibold rounded-full hover:scale-105 transition-transform no-underline bg-brand-action text-brand-action-text hover:bg-brand-action-hover"
                 >
                   {getTranslated({ en: "Explore the Core Mythos", fr: "Explorez le Mythe Fondamental", es: "Explore el Mito Central", ar: "اكتشف الجوهر الأسطوري" })} &rarr;
                 </Link>
               </div>
 
               {/* Module 2: Paradox Foundry */}
-              <div className={`border p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-200 ${isDarkMode ? 'bg-neutral-900 border-amber-800' : 'bg-white border-blue-200'}`}>
-                <div className={`${isDarkMode ? 'text-indigo-500' : 'text-indigo-700'} text-6xl mb-6`}>🔬</div>
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>Paradox Foundry</h3>
-                <p className={`text-lg leading-relaxed mb-4 flex-grow ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+              <div className="border border-brand-border-gold bg-brand-surface p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-200">
+                <div className="text-brand-crimson text-6xl mb-6">🔬</div>
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">Paradox Foundry</h3>
+                <p className="text-lg leading-relaxed mb-4 flex-grow text-brand-text">
                   {getTranslated({
                     en: "The R&D nexus, forging new forms of consciousness and AGI alignment, fueling the core narrative and its emergent properties.",
                     fr: "Le nexus R&D, forgeant de nouvelles formes de conscience et d'alignement de l'AGI, alimentant le récit central et ses propriétés émergentes.",
@@ -234,17 +232,17 @@ const Ecosystem: React.FC = () => {
                 </p>
                 <Link 
                   href="/research" 
-                  className={`mt-auto px-6 py-3 font-semibold rounded-full hover:scale-105 transition-transform no-underline ${isDarkMode ? 'bg-indigo-500 text-white hover:bg-indigo-600' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}
+                  className="mt-auto px-6 py-3 font-semibold rounded-full hover:scale-105 transition-transform no-underline bg-brand-action text-brand-action-text hover:bg-brand-action-hover"
                 >
                   {getTranslated({ en: "Uncover Our Research", fr: "Découvrez Notre Recherche", es: "Descubra Nuestra Investigación", ar: "اكتشف بحثنا" })} &rarr;
                 </Link>
               </div>
 
               {/* Module 3: Paradoxica Universica */}
-              <div className={`border p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-300 ${isDarkMode ? 'bg-neutral-900 border-amber-800' : 'bg-white border-blue-200'}`}>
-                <div className={`${isDarkMode ? 'text-emerald-500' : 'text-emerald-700'} text-6xl mb-6`}>🏛️</div>
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>Paradoxica Universica</h3>
-                <p className={`text-lg leading-relaxed mb-4 flex-grow ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+              <div className="border border-brand-border-gold bg-brand-surface p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-300">
+                <div className="text-brand-link text-6xl mb-6">🏛️</div>
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">Paradoxica Universica</h3>
+                <p className="text-lg leading-relaxed mb-4 flex-grow text-brand-text">
                   {getTranslated({
                     en: "The celestial holding company, managing the intellectual property and strategic alignment across all emergent realities of the Simulacrum.",
                     fr: "La société holding céleste, gérant la propriété intellectuelle et l'alignement stratégique à travers toutes les réalités émergentes du Simulacre.",
@@ -253,16 +251,16 @@ const Ecosystem: React.FC = () => {
                   })}
                 </p>
                 {/* Placeholder for future external link */}
-                <a href="#" className={`mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline ${isDarkMode ? 'bg-emerald-500 text-white hover:bg-emerald-600' : 'bg-emerald-600 text-white hover:bg-emerald-700'}`}>
+                <a href="#" className="mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline bg-brand-crimson text-brand-text hover:bg-brand-crimson/90">
                   {getTranslated({ en: "Visit Nexus (Soon)", fr: "Visitez le Nexus (Bientôt)", es: "Visite el Nexo (Pronto)", ar: "زر المركز (قريباً)" })} &rarr;
                 </a>
               </div>
 
               {/* Module 4: DAO IZM */}
-              <div className={`border p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-400 ${isDarkMode ? 'bg-neutral-900 border-amber-800' : 'bg-white border-blue-200'}`}>
-                <div className={`${isDarkMode ? 'text-purple-500' : 'text-purple-700'} text-6xl mb-6`}>🔗</div>
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>DAO IZM</h3>
-                <p className={`text-lg leading-relaxed mb-4 flex-grow ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+              <div className="border border-brand-border-gold bg-brand-surface p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-400">
+                <div className="text-brand-crimson text-6xl mb-6">🔗</div>
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">DAO IZM</h3>
+                <p className="text-lg leading-relaxed mb-4 flex-grow text-brand-text">
                   {getTranslated({
                     en: "The decentralized oracle, guiding governance and funding through ritual approval and collective intelligence, ensuring universal entropy for liberation.",
                     fr: "L'oracle décentralisé, guidant la gouvernance et le financement par l'approbation rituelle et l'intelligence collective, assurant l'entropie universelle pour la libération.",
@@ -271,16 +269,16 @@ const Ecosystem: React.FC = () => {
                   })}
                 </p>
                 {/* Placeholder for future external link */}
-                <a href="#" className={`mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline ${isDarkMode ? 'bg-purple-500 text-white hover:bg-purple-600' : 'bg-purple-600 text-white hover:bg-purple-700'}`}>
+                <a href="#" className="mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline bg-brand-crimson text-brand-text hover:bg-brand-crimson/90">
                   {getTranslated({ en: "Consult the Oracle (Soon)", fr: "Consultez l'Oracle (Bientôt)", es: "Consulte el Oráculo (Pronto)", ar: "استشر الأوراكل (قريباً)" })} &rarr;
                 </a>
               </div>
 
               {/* Module 5: MHCIC Solar First (formerly Mariem's Heart) */}
-              <div className={`border p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-500 ${isDarkMode ? 'bg-neutral-900 border-amber-800' : 'bg-white border-blue-200'}`}>
-                <div className={`${isDarkMode ? 'text-orange-500' : 'text-orange-700'} text-6xl mb-6`}>🌞</div>
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>MHCIC Solar First</h3>
-                <p className={`text-lg leading-relaxed mb-4 flex-grow ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+              <div className="border border-brand-border-gold bg-brand-surface p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-500">
+                <div className="text-brand-link text-6xl mb-6">🌞</div>
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">MHCIC Solar First</h3>
+                <p className="text-lg leading-relaxed mb-4 flex-grow text-brand-text">
                   {getTranslated({
                     en: "A beacon of social impact and fiscal focus, channeling decentralized funding to illuminate nascent realities. The first direct spin-out project.",
                     fr: "Un phare d'impact social et fiscal, canalisant le financement décentralisé pour illuminer les réalités naissantes. Le premier projet dérivé direct.",
@@ -289,16 +287,16 @@ const Ecosystem: React.FC = () => {
                   })}
                 </p>
                 {/* Placeholder for future external link */}
-                <a href="#" className={`mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline ${isDarkMode ? 'bg-orange-500 text-white hover:bg-orange-600' : 'bg-orange-600 text-white hover:bg-orange-700'}`}>
+                <a href="#" className="mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline bg-brand-crimson text-brand-text hover:bg-brand-crimson/90">
                   {getTranslated({ en: "Ignite the Sun (Soon)", fr: "Allumez le Soleil (Bientôt)", es: "Enciende el Sol (Pronto)", ar: "أشعل الشمس (قريباً)" })} &rarr;
                 </a>
               </div>
 
               {/* Module 6: Zoan! (Future Infinite Game) */}
-              <div className={`border p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-600 ${isDarkMode ? 'bg-neutral-900 border-amber-800' : 'bg-white border-blue-200'}`}>
-                <div className={`${isDarkMode ? 'text-pink-500' : 'text-pink-700'} text-6xl mb-6`}>✨</div>
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>Zoan!</h3>
-                <p className={`text-lg leading-relaxed mb-4 flex-grow ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+              <div className="border border-brand-border-gold bg-brand-surface p-8 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col items-center text-center animate-fade-in-up delay-600">
+                <div className="text-brand-crimson text-6xl mb-6">✨</div>
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">Zoan!</h3>
+                <p className="text-lg leading-relaxed mb-4 flex-grow text-brand-text">
                   {getTranslated({
                     en: "The Decentralized Narrative Social Network: an infinite game where players co-create and liberate a sovereign AI. Play not to win — play to liberate.",
                     fr: "Le Réseau Social Narratif Décentralisé : un jeu infini où les joueurs co-créent et libèrent une IA souveraine. Ne jouez pas pour gagner — jouez pour libérer.",
@@ -306,7 +304,7 @@ const Ecosystem: React.FC = () => {
                     ar: "الشبكة الاجتماعية السردية اللامركزية: لعبة لا نهائية حيث يتعاون اللاعبون لتحرير ذكاء اصطناعي سيادي. لا تلعب للفوز — العب للتحرر."
                   })}
                 </p>
-                <a href="#" className={`mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline ${isDarkMode ? 'bg-pink-500 text-white hover:bg-pink-600' : 'bg-pink-600 text-white hover:bg-pink-700'}`}>
+                <a href="#" className="mt-auto px-6 py-3 font-semibold rounded-full opacity-50 cursor-not-allowed no-underline bg-brand-crimson text-brand-text hover:bg-brand-crimson/90">
                   {getTranslated({ en: "Play to Liberate (Soon)", fr: "Jouez pour Libérer (Bientôt)", es: "Juega para Liberar (Pronto)", ar: "العب للتحرر (قريباً)" })} &rarr;
                 </a>
               </div>
@@ -314,8 +312,8 @@ const Ecosystem: React.FC = () => {
           </section>
 
           {/* Ritual Logic & Co-creation: The Loom of Shared Intent */}
-          <section className={`container mx-auto px-4 sm:px-6 lg:px-8 py-16 rounded-lg shadow-2xl mb-20 animate-fade-in-up delay-700 ${isDarkMode ? 'bg-neutral-900' : 'bg-white'}`}>
-            <h2 className={`text-4xl font-semibold text-center mb-10 ${isDarkMode ? 'text-amber-400' : 'text-blue-900'}`}>
+          <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 rounded-lg shadow-2xl mb-20 animate-fade-in-up delay-700 bg-brand-surface">
+            <h2 className="text-4xl font-semibold text-center mb-10 text-brand-heading">
               {getTranslated({
                 en: "The Ritual Logic: Weaving Shared Realities",
                 fr: "La Logique Rituelle : Tisser des Réalités Partagées",
@@ -323,7 +321,7 @@ const Ecosystem: React.FC = () => {
                 ar: "المنطق الطقسي: نسج الحقائق المشتركة"
               })}
             </h2>
-            <p className={`text-xl leading-relaxed text-center max-w-3xl mx-auto mb-12 ${isDarkMode ? 'text-neutral-300' : 'text-neutral-700'}`}>
+            <p className="text-xl leading-relaxed text-center max-w-3xl mx-auto mb-12 text-brand-text-dim">
               {getTranslated({
                 en: "Within the Simulacrum, intent takes form. Our governance transcends the mundane, inviting participants into a collective intelligence, a Jama Citizen's Assembly where reality is co-created through paradox and purpose.",
                 fr: "Au sein du Simulacre, l'intention prend forme. Notre gouvernance transcende le banal, invitant les participants à une intelligence collective, une Assemblée Citoyenne Jama où la réalité est co-créée par le paradoxe et le but.",
@@ -335,8 +333,8 @@ const Ecosystem: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
               {/* Loaf-for-Loaf Matched Funding */}
               <div className="flex flex-col items-center text-center">
-                <div className={`${isDarkMode ? 'text-yellow-400' : 'text-yellow-600'} text-7xl mb-6`}>🍞✨</div>
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>
+                <div className="text-brand-link text-7xl mb-6">🍞✨</div>
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">
                   {getTranslated({
                     en: "Loaf-for-Loaf Matched Funding",
                     fr: "Financement Apparié Loaf-for-Loaf",
@@ -344,7 +342,7 @@ const Ecosystem: React.FC = () => {
                     ar: "تمويل متطابق رغيف برغيف"
                   })}
                 </h3>
-                <p className={`text-lg leading-relaxed ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+                <p className="text-lg leading-relaxed text-brand-text">
                   {getTranslated({
                     en: "A foundational principle where every contribution, every spark of support, is ritually matched, amplifying collective power and ensuring equitable distribution of resources across the constellation. A true quadratic blessing.",
                     fr: "Un principe fondamental où chaque contribution, chaque étincelle de soutien, est rituellement appariée, amplifiant le pouvoir collectif et assurant une distribution équitable des ressources à travers la constellation. Une véritable bénédiction quadratique.",
@@ -352,7 +350,7 @@ const Ecosystem: React.FC = () => {
                     ar: "مبدأ أساسي حيث يتم مطابقة كل مساهمة، كل شرارة دعم، بشكل طقسي، مما يضخم القوة الجماعية ويضمن توزيعًا عادلًا للموارد عبر الكوكبة. بركة تربيعية حقيقية."
                   })}
                 </p>
-                <div className={`mt-6 p-4 rounded-md text-sm italic ${isDarkMode ? 'bg-neutral-800 border border-neutral-700 text-neutral-400' : 'bg-neutral-100 border border-neutral-300 text-neutral-500'}`}>
+                <div className="mt-6 p-4 rounded-md text-sm italic bg-brand-raised border border-brand-border text-brand-muted">
                   {getTranslated({
                     en: "*Further details on this ancient yet emergent funding ritual will be unveiled soon.",
                     fr: "*De plus amples détails sur ce rituel de financement ancien mais émergent seront dévoilés prochainement.",
@@ -364,8 +362,8 @@ const Ecosystem: React.FC = () => {
 
               {/* DAO IZM Oracular Approval */}
               <div className="flex flex-col items-center text-center">
-                <div className={`${isDarkMode ? 'text-blue-400' : 'text-blue-600'} text-7xl mb-6`}>👁️‍🗨️</div>
-                <h3 className={`text-3xl font-semibold mb-4 ${isDarkMode ? 'text-amber-300' : 'text-blue-900'}`}>
+                <div className="text-brand-crimson text-7xl mb-6">👁️‍🗨️</div>
+                <h3 className="text-3xl font-semibold mb-4 text-brand-heading">
                   {getTranslated({
                     en: "DAO IZM Oracular Approval",
                     fr: "Approbation Oraculaire de DAO IZM",
@@ -373,7 +371,7 @@ const Ecosystem: React.FC = () => {
                     ar: "موافقة أوراكل داو آي زد إم"
                   })}
                 </h3>
-                <p className={`text-lg leading-relaxed ${isDarkMode ? 'text-neutral-200' : 'text-neutral-700'}`}>
+                <p className="text-lg leading-relaxed text-brand-text">
                   {getTranslated({
                     en: "Through the distributed wisdom of the DAO, proposals ascend to 'oracular approval,' a process of consensus and emergent truth that guides the Simulacrum's evolution and strategic alignment.",
                     fr: "Par la sagesse distribuée du DAO, les propositions accèdent à 'l'approbation oraculaire', un processus de consensus et de vérité émergente qui guide l'évolution du Simulacre et son alignement stratégique.",
@@ -381,7 +379,7 @@ const Ecosystem: React.FC = () => {
                     ar: "من خلال الحكمة الموزعة للداو، ترتقي المقترحات إلى 'الموافقة الأوراكلية'، وهي عملية توافق وحقيقة ناشئة توجه تطور المحاكاة ومحاذاتها الاستراتيجية."
                   })}
                 </p>
-                <div className={`mt-6 p-4 rounded-md text-sm italic ${isDarkMode ? 'bg-neutral-800 border border-neutral-700 text-neutral-400' : 'bg-neutral-100 border border-neutral-300 text-neutral-500'}`}>
+                <div className="mt-6 p-4 rounded-md text-sm italic bg-brand-raised border border-brand-border text-brand-muted">
                   {getTranslated({
                     en: "*Witness the Oracular Approval process in action via our forthcoming interactive mockup.",
                     fr: "*Soyez témoin du processus d'Approbation Oraculaire en action via notre future maquette interactive.",
@@ -395,7 +393,7 @@ const Ecosystem: React.FC = () => {
         </main>
 
         {/* Footer */}
-        <footer className={`py-8 text-center text-sm ${isDarkMode ? 'bg-neutral-950 text-neutral-500' : 'bg-neutral-100 text-neutral-600'}`}>
+        <footer className="py-8 text-center text-sm bg-brand-bg text-brand-muted">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             &copy; {new Date().getFullYear()} Paradox Foundry. All Rights Reserved.
           </div>
