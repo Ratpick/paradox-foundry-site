@@ -1,0 +1,17 @@
+# Release 1 preview configuration only.
+# Netlify's Next.js runtime is detected by the connected site; no plugin or
+# dependency is added here. This file does not select or change a production
+# branch.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[context.deploy-preview]
+  command = "npm run build"
+
+[context.branch-deploy]
+  command = "npm run build"
