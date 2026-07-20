@@ -13,26 +13,28 @@ export type SurfaceClass =
   | 'surface-reading'
   | 'surface-panel'
   | 'surface-elevated'
+  | 'surface-divider'
   | 'surface-hero'
   | 'surface-editorial'
   | 'surface-instructional'
   | 'surface-systems'
   | 'surface-footer'
-  | 'reduced-texture fallback'
-  | 'solid-colour fallback';
+  | 'reduced-texture-fallback'
+  | 'solid-colour-fallback';
 
 export const SURFACE_CLASSES: readonly SurfaceClass[] = [
   'surface-base',
   'surface-reading',
   'surface-panel',
   'surface-elevated',
+  'surface-divider',
   'surface-hero',
   'surface-editorial',
   'surface-instructional',
   'surface-systems',
   'surface-footer',
-  'reduced-texture fallback',
-  'solid-colour fallback',
+  'reduced-texture-fallback',
+  'solid-colour-fallback',
 ];
 
 export type DirectionProfileId =
@@ -159,8 +161,8 @@ export const DIRECTION_PROFILES: Record<DirectionProfileId, DirectionProfile> = 
   },
 };
 
-// Release 1 remains visually neutral until Patrick approves a Claude Design direction.
-export const ACTIVE_DIRECTION_PROFILE: DirectionProfileId = 'neutral';
+// The visual foundation is an implementation candidate, not public identity approval.
+export const ACTIVE_DIRECTION_PROFILE: DirectionProfileId = 'bounded-hybrid';
 
 export const FIXED_PUBLIC_ROUTES = [
   '/',
@@ -200,10 +202,10 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'orientation',
         eyebrow: 'Orientation',
-        title: 'One front door; four public areas',
-        summary: 'This neutral shell establishes the approved route hierarchy while public positioning copy remains under review.',
+        title: 'Edition 0 is the current pilot',
+        summary: 'The publication, playable discipline and governed system are presented as connected but distinct parts of the work.',
         status: 'proposed',
-        evidenceNote: 'Structure is fixed by the Release 1 objective. Public positioning wording requires Patrick approval.',
+        evidenceNote: 'Interim orientation only. Exact public positioning requires Patrick approval.',
         visualSlot: 'masthead',
         requirementClass: 'RELEASE BLOCKER',
       },
@@ -211,19 +213,19 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
         id: 'relationships',
         eyebrow: 'Relationships',
         title: 'The publication, game and engine stay distinct',
-        summary: 'The relationship model is reserved for a factual, source-backed diagram or an accessible text substitute.',
-        status: 'hold',
-        evidenceNote: 'Do not publish a relationship claim until labels and evidence are approved.',
+        summary: 'A labelled map distinguishes Principia, Ludus and the Engine without collapsing them into one product claim.',
+        status: 'proposed',
+        evidenceNote: 'Explanatory structure; not an approved product or capability claim.',
         visualSlot: 'relationship-map',
         requirementClass: 'REQUIRED BUT SUBSTITUTABLE',
       },
       {
         id: 'release-status',
         eyebrow: 'Release status',
-        title: 'Evidence appears where the claim appears',
-        summary: 'Release 1 keeps status and limitations inside the relevant page rather than creating a separate evidence route.',
+        title: 'Status stays beside the claim',
+        summary: 'Facts, candidates, approval gates and private annexes remain visibly separate.',
         status: 'verified-internal',
-        evidenceNote: 'The fixed route contract explicitly prohibits a public /evidence route.',
+        evidenceNote: 'The public route set is fixed; private annex material is excluded.',
         visualSlot: 'evidence-status',
         requirementClass: 'RELEASE BLOCKER',
       },
@@ -246,18 +248,18 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'publication',
         eyebrow: 'Publication',
-        title: 'A controlled public description is pending',
-        summary: 'Working description (approval required): Principia Paradoxica is a print-led episodic publication combining narrative, puzzle, artefact and strategic play. Its story-world includes forbidden or lost codices also titled Principia Paradoxica.',
+        title: 'A publication with a story-world inside it',
+        summary: 'Principia Paradoxica combines narrative, puzzle, artefact and strategic play. Exact public wording remains under review.',
         status: 'approved',
-        evidenceNote: 'Terminology is approved; extended positioning and canon claims remain candidate wording.',
+        evidenceNote: 'Governing distinction approved; this shorter public-facing phrasing is candidate copy.',
         visualSlot: 'anatomy',
         requirementClass: 'REQUIRED BUT SUBSTITUTABLE',
       },
       {
         id: 'edition-0',
         eyebrow: 'Edition 0',
-        title: 'A bounded release surface',
-        summary: 'The final synopsis, sample materials, availability and call to action remain held until evidence and wording are approved.',
+        title: 'The current pilot',
+        summary: 'This threshold reserves the object, synopsis, sample and participation surfaces without implying availability.',
         status: 'hold',
         evidenceNote: 'No release, availability or audience-testing claim is authorised by this shell.',
         visualSlot: 'edition-zero-hero',
@@ -266,8 +268,8 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'sample',
         eyebrow: 'Sample',
-        title: 'Sample material needs provenance',
-        summary: 'A sample spread may occupy this slot only after its source, status and permissions are recorded.',
+        title: 'A sample belongs to a source',
+        summary: 'The space remains intentionally bounded until a spoiler-safe, permissioned sample is selected.',
         status: 'hold',
         evidenceNote: 'Use an accessible text substitute until an approved sample is supplied.',
         visualSlot: 'sample-spread',
@@ -292,30 +294,30 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'game-status',
         eyebrow: 'Game',
-        title: 'The name is confirmed; the public proposition is not',
-        summary: 'Ludus Paradoxica is the approved game name. Mechanics, format, readiness and participation claims remain controlled.',
+        title: 'A confirmed name; a controlled proposition',
+        summary: 'Ludus Paradoxica is the approved game name. Detailed mechanics, format and readiness remain outside this draft.',
         status: 'approved',
-        evidenceNote: 'Do not restore HexaGo as the public product name.',
+        evidenceNote: 'Confirmed name. All further public game claims remain decision-gated.',
         visualSlot: 'ludus-graphic',
         requirementClass: 'REQUIRED BUT SUBSTITUTABLE',
       },
       {
         id: 'checks',
-        eyebrow: 'Technical status',
-        title: 'Automated checks are not human validation',
-        summary: 'The current runner completed 12 named checks on 18 July 2026; this does not close accessibility, device, narrative or publication review.',
+        eyebrow: 'Participation',
+        title: 'The loop is explanatory, not a rules claim',
+        summary: 'A high-level sequence can orient a reader without publishing unverified game rules.',
         status: 'verified-internal',
-        evidenceNote: 'Internal technical fact. Public use remains held pending revision identity, provenance and Patrick approval.',
+        evidenceNote: 'Candidate explanatory structure; detailed mechanics are withheld.',
         visualSlot: 'evidence-status',
         requirementClass: 'RELEASE BLOCKER',
       },
       {
         id: 'demonstration',
         eyebrow: 'Demonstration',
-        title: 'No mandatory C1 board state',
-        summary: 'A static, approved example may replace an interactive or algorithmic demonstration for Release 1.',
+        title: 'A neutral field holds the demonstration space',
+        summary: 'A future verified example can enter here without changing the page structure.',
         status: 'proposed',
-        evidenceNote: 'C1 is not a release blocker. Any example must carry source and status.',
+        evidenceNote: 'Placeholder only. It encodes no game state or mechanics.',
         visualSlot: 'product-cards',
         requirementClass: 'REQUIRED BUT SUBSTITUTABLE',
       },
@@ -338,8 +340,8 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'boundary',
         eyebrow: 'System boundary',
-        title: 'Capability wording is held',
-        summary: 'Release 1 may explain relationships and verified workflow boundaries, but not claim advanced AI, consciousness or production readiness without evidence.',
+        title: 'The system boundary comes before capability claims',
+        summary: 'This view explains governed layers and responsibilities without asserting readiness or autonomous capability.',
         status: 'hold',
         evidenceNote: 'Claims require an identified source, limitation, version and Patrick approval.',
         visualSlot: 'engine-map',
@@ -348,18 +350,18 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'governance',
         eyebrow: 'Governance',
-        title: 'Current terminology is the Stewardship Model',
-        summary: 'Reverse Agrippa is deprecated. DAO IZM is paused as a public crypto or DAO vehicle.',
+        title: 'Human approval remains the governing gate',
+        summary: 'The Stewardship Model places consequential public decisions under human authority.',
         status: 'approved',
-        evidenceNote: 'Useful governance logic may survive only through the Stewardship Model.',
+        evidenceNote: 'Approved governance terminology; implementation detail remains bounded.',
         visualSlot: 'relationship-map',
         requirementClass: 'REQUIRED BUT SUBSTITUTABLE',
       },
       {
         id: 'evidence',
         eyebrow: 'Evidence',
-        title: 'Evidence stays beside each claim',
-        summary: 'A visible source and limitation treatment replaces a separate public evidence route.',
+        title: 'Brain, Brane and Lab are foundations, not the whole',
+        summary: 'Knowledge, execution and evidence sit inside a wider Engine boundary with visible human approval.',
         status: 'verified-internal',
         evidenceNote: 'Private technical annexes remain private.',
         visualSlot: 'evidence-status',
@@ -384,8 +386,8 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'organisation',
         eyebrow: 'Organisation',
-        title: 'Legal and public wording need one approved source',
-        summary: 'The final company description, registered details and public contact surface remain held for legal and Patrick approval.',
+        title: 'Institutional wording remains deliberately spare',
+        summary: 'This route holds the Foundry identity while legal description and public contact wording await approval.',
         status: 'hold',
         evidenceNote: 'Do not infer a public proposition from historical business cards or candidate copy.',
         visualSlot: 'masthead',
@@ -394,8 +396,8 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'founder',
         eyebrow: 'Founder',
-        title: 'Founder copy remains candidate material',
-        summary: 'A portrait or biography may be inserted only with approval, provenance and an accessible text alternative.',
+        title: 'Founder material requires provenance and consent',
+        summary: 'The biography and portrait slots remain empty until approved source material is supplied.',
         status: 'hold',
         evidenceNote: 'No portrait is required if a neutral text treatment is approved as the substitute.',
         visualSlot: 'founder-image',
@@ -416,8 +418,8 @@ export const ROUTE_CONTRACTS: Record<RouteId, RouteContract> = {
       {
         id: 'current-behaviour',
         eyebrow: 'Current preview',
-        title: 'Theme preference only',
-        summary: 'This preview stores the selected light or dark theme in browser local storage. It contains no analytics, forms or newsletter integration.',
+        title: 'Display preferences only',
+        summary: 'This preview stores selected theme and texture preferences in browser local storage. It contains no analytics, forms or newsletter integration.',
         status: 'verified-internal',
         evidenceNote: 'Verified against the current source on 18 July 2026. Recheck before release if the implementation changes.',
         requirementClass: 'RELEASE BLOCKER',

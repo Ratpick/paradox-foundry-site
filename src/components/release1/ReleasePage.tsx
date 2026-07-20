@@ -4,9 +4,14 @@ import {
   ACTIVE_DIRECTION_PROFILE,
   DIRECTION_PROFILES,
   type RouteContract,
+  type VisualSlotId,
 } from '../../contracts/release1';
 import EvidenceStatus from './EvidenceStatus';
 import VisualSlot from './VisualSlot';
+import BrandAsset from './BrandAsset';
+import Tessellation from './Tessellation';
+import { EditionAnatomy, EngineLayers, EvidenceStructure, LudusPlaceholder, ReaderLoop, RelationshipMap } from './InformationGraphics';
+import { VISUAL_PAGE_COPY } from '../../content/release1Visual';
 
 interface ReleasePageProps {
   contract: RouteContract;
@@ -14,6 +19,19 @@ interface ReleasePageProps {
 
 export default function ReleasePage({ contract }: ReleasePageProps) {
   const profile = DIRECTION_PROFILES[ACTIVE_DIRECTION_PROFILE];
+  const pageCopy = VISUAL_PAGE_COPY[contract.id];
+
+  const renderVisual = (slot?: VisualSlotId) => {
+    if (slot === 'relationship-map') return <RelationshipMap />;
+    if (slot === 'anatomy') return <EditionAnatomy />;
+    if (slot === 'ludus-graphic' || slot === 'product-cards') return <LudusPlaceholder />;
+    if (slot === 'engine-map') return <EngineLayers />;
+    if (slot === 'evidence-status') return <EvidenceStructure />;
+    if (slot === 'edition-zero-hero') return <BrandAsset kind="edition0" />;
+    if (slot === 'sample-spread') return <ReaderLoop />;
+    if (slot === 'masthead' && contract.id === 'about') return <BrandAsset kind="foundry" />;
+    return slot ? <VisualSlot id={slot} requirementClass="REQUIRED BUT SUBSTITUTABLE" surfaceClass="surface-panel" /> : null;
+  };
 
   return (
     <>
@@ -29,22 +47,14 @@ export default function ReleasePage({ contract }: ReleasePageProps) {
         data-section-density={profile.sectionDensity}
         data-layout={profile.layout}
       >
-        <header className="pf-hero">
-          <div className="pf-reading-width" data-surface-class="surface-hero">
-            <p className="pf-eyebrow">Release 1 semantic shell</p>
-            <h1>{contract.title}</h1>
-            <p className="pf-lede">{contract.purpose}</p>
-            <dl className="pf-route-facts">
-              <div>
-                <dt>Audience</dt>
-                <dd>{contract.audience}</dd>
-              </div>
-              <div>
-                <dt>First screen</dt>
-                <dd>{contract.firstScreen}</dd>
-              </div>
-            </dl>
-            <div className="pf-actions" aria-label="Page actions">
+        <header className="pf-hero" data-surface-class={pageCopy.surface}>
+          {contract.id !== 'privacy' ? <Tessellation id={`hero-${contract.id}`} /> : null}
+          <div className="pf-hero-inner">
+            <div className="pf-hero-copy">
+              <p className="pf-eyebrow">{pageCopy.label}</p>
+              <h1>{contract.title}</h1>
+              <p className="pf-lede">{pageCopy.intro}</p>
+              <div className="pf-actions" aria-label="Page actions">
               {contract.actions.map((action) => (
                 <Link
                   key={`${action.label}-${action.href}`}
@@ -54,9 +64,13 @@ export default function ReleasePage({ contract }: ReleasePageProps) {
                   {action.label}
                 </Link>
               ))}
+              </div>
             </div>
+            {pageCopy.heroAsset ? <BrandAsset kind={pageCopy.heroAsset} /> : null}
           </div>
         </header>
+
+        {contract.id === 'home' ? <section className="pf-feature-graphic" aria-label="Core relationship"><RelationshipMap /></section> : null}
 
         <div className="pf-section-list">
           {contract.sections.map((section, index) => (
@@ -76,15 +90,10 @@ export default function ReleasePage({ contract }: ReleasePageProps) {
                 <p>{section.summary}</p>
                 <EvidenceStatus status={section.status} note={section.evidenceNote} />
               </div>
-              {section.visualSlot ? (
-                <VisualSlot
-                  id={section.visualSlot}
-                  requirementClass={section.requirementClass}
-                  surfaceClass={section.surfaceClass ?? 'surface-panel'}
-                />
-              ) : null}
+              {section.visualSlot && !(contract.id === 'home' && section.visualSlot === 'relationship-map') ? renderVisual(section.visualSlot) : null}
             </section>
           ))}
+          {contract.id === 'principia' ? <section className="pf-feature-graphic"><ReaderLoop /></section> : null}
         </div>
       </article>
     </>

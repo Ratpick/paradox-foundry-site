@@ -33,10 +33,7 @@ export default function VisualSlot({
         <span>{SLOT_LABELS[id]}</span>
         <small>{requirementClass}</small>
       </figcaption>
-      <p>
-        Neutral placeholder. It does not reconstruct, trace or approximate a brand mark. Replace only through the
-        visual insertion contract.
-      </p>
+      <p>Reserved visual field. No evidence, product state or public claim is represented here.</p>
     </figure>
   );
 }
