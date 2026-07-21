@@ -1,14 +1,18 @@
 import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light';
+type Texture = 'full' | 'reduced';
 
 interface ThemeContextType {
   theme: Theme;
+  texture: Texture;
   toggleTheme: () => void;
+  toggleTexture: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const STORAGE_KEY = 'paradox-foundry-theme';
+const TEXTURE_STORAGE_KEY = 'paradox-foundry-texture';
 
 interface ThemeProviderProps {
   children: ReactNode;
@@ -16,6 +20,7 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>('dark');
+  const [texture, setTexture] = useState<Texture>('full');
 
   useEffect(() => {
     try {
@@ -23,6 +28,8 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
       if (saved === 'dark' || saved === 'light') {
         setTheme(saved);
       }
+      const savedTexture = window.localStorage.getItem(TEXTURE_STORAGE_KEY);
+      if (savedTexture === 'full' || savedTexture === 'reduced') setTexture(savedTexture);
     } catch (_) {
       // Keep the dark default when storage is unavailable.
     }
@@ -37,12 +44,23 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     }
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.dataset.texture = texture;
+    try {
+      window.localStorage.setItem(TEXTURE_STORAGE_KEY, texture);
+    } catch (_) {
+      // Storage persistence is progressive enhancement.
+    }
+  }, [texture]);
+
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
   };
 
+  const toggleTexture = () => setTexture((current) => (current === 'full' ? 'reduced' : 'full'));
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, texture, toggleTheme, toggleTexture }}>
       {children}
     </ThemeContext.Provider>
   );
