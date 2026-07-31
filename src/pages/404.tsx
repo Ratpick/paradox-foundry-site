@@ -1,16 +1,17 @@
-import React from 'react';
+import type { ReactElement } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
-const NotFoundPage: React.FC = () => {
+const NotFoundPage = () => {
   return (
     <>
       <Head>
         <title>Page Not Found - Paradox Foundry</title>
         <meta name="description" content="The requested Paradox Foundry page could not be found." />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <section className="min-h-[60vh] bg-brand-bg text-brand-heading flex items-center justify-center px-6 py-24">
+      <section className="min-h-screen bg-[#0a0a0b] text-brand-heading flex items-center justify-center px-6 py-24">
         <div className="max-w-2xl text-center space-y-6">
           <p className="text-sm uppercase tracking-[0.3em] text-brand-link/70">404</p>
           <h1 className="text-4xl sm:text-5xl font-bold text-brand-heading">The fold is empty.</h1>
@@ -30,3 +31,7 @@ const NotFoundPage: React.FC = () => {
 };
 
 export default NotFoundPage;
+
+NotFoundPage.getLayout = function getLayout(page: ReactElement) {
+  return page;
+};

@@ -1,93 +1,116 @@
-// src/pages/index.tsx
+/* eslint-disable @next/next/no-img-element */
 
-import React from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
+import { ReactElement } from 'react';
+import FoundryMechanism from '../components/foundry/FoundryMechanism';
+import FoundryTabs from '../components/foundry/FoundryTabs';
+import styles from '../styles/FoundryHome.module.css';
 
-const Home: React.FC = () => {
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const assetPath = (path: string) => `${basePath}${path}`;
+
+export default function Home() {
   return (
     <>
       <Head>
-        <title>Paradox Foundry - Creating Reality from the Unbelievable</title>
-        <meta name="description" content="Paradox Foundry: The R&D nexus fueling Principia Paradoxica, exploring AI, consciousness, and the nature of reality. If it ain't paradoxical, don't trust it." />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        {/*
-          Favicon link (assuming favicon.ico is in public/)
-          <link rel="icon" href="/favicon.ico" />
-        */}
+        <title>Paradox Foundry — Parable &amp; Proof</title>
+        <meta name="description" content="The doorway to Paradox Foundry: fiction on one side, what a stranger can check on the other." />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href={assetPath('/favicon.ico')} />
       </Head>
 
-      {/* Main container for the page, setting global dark mode styles via Tailwind classes */}
-      {/* bg-brand-bg for deep black background, text-brand-heading for gold text */}
-      {/* font-inter for modern sans-serif, antialiased for smooth text rendering */}
-      <div className="min-h-screen bg-brand-bg text-brand-heading font-inter antialiased flex flex-col">
+      <a className={styles.skipLink} href="#main-content">Skip to the main content</a>
 
-        {/* Hero Section: Visually striking introduction to Paradox Foundry */}
-        <section className="relative flex flex-col items-center justify-center text-center py-20 px-4 sm:px-6 lg:px-8 flex-grow overflow-hidden">
-          {/*
-            Placeholder for Canvas-based graphics (Mobius Swarm, Penrose Tile Revelation, Sacred Geometries).
-            This div provides a visual background that will eventually be replaced or overlaid by the dynamic Canvas elements.
-            The subtle gradients and placeholder grid pattern hint at the complex visuals to come.
-            'animate-pulse' is a placeholder for a subtle background animation, which would need to be defined in globals.css.
-          */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-surface to-brand-raised opacity-70"></div>
-            {/* Placeholder for subtle background pattern, e.g., a hexagram micro-texture */}
-            <div className="absolute inset-0 bg-repeat bg-[size:50px_50px] opacity-10" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'50\' height=\'50\' viewBox=\'0 0 50 50\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M0 10L10 0H0V10ZM0 40L10 50H0V40ZM40 0L50 10V0H40ZM40 50L50 40V50H40ZM20 0L30 10V0H20ZM20 50L30 40V50H20ZM0 20L10 30V20H0ZM40 20L50 30V20H40Z\' fill=\'%23d4af37\' opacity=\'0.1\'/%3E%3C/svg%3E")' }}></div>
-          </div>
+      <div
+        className={styles.page}
+        style={{ '--foundry-background': `url("${assetPath('/foundry/foundry-background.jpg')}")` } as React.CSSProperties}
+      >
+        <main id="main-content" className={styles.main}>
+          <header className={styles.hero}>
+            <img className={styles.flask} src={assetPath('/foundry/foundry-flask.png')} alt="Paradox Foundry flask and gear emblem" />
+            <h1>Paradox<br />Foundry</h1>
 
-          {/* Content overlaying the background graphics */}
-          <div className="relative z-10 max-w-4xl mx-auto space-y-8">
-            {/* Main Company Name */}
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight text-brand-heading drop-shadow-lg animate-fade-in-down">
-              Paradox Foundry
-            </h1>
-            {/* Main Strapline 1 */}
-            <p className="text-xl sm:text-2xl lg:text-3xl font-medium text-brand-text-dim italic animate-fade-in-up">
-              Creating Reality from the Unbelievable
-            </p>
-            {/* Main Strapline 2 */}
-            <p className="text-lg sm:text-xl lg:text-2xl font-light text-brand-text animate-fade-in-up delay-100">
-              If it ain't paradoxical, don't trust it.
-            </p>
+            <img className={styles.largeDivider} src={assetPath('/foundry/divider-large.png')} alt="" aria-hidden="true" />
 
-            {/* Clear CTA linking to /principia */}
-            <Link 
-              href="/principia" 
-              className="mt-12 px-8 py-4 bg-gradient-to-r from-brand-action to-brand-action-hover text-brand-action-text font-semibold text-lg rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 ease-in-out border-2 border-brand-action animate-bounce-in inline-block"
-            >
-              Enter Principia Paradoxica
-            </Link>
-          </div>
-        </section>
+            <blockquote className={styles.poem}>
+              <p>Of paradox, and of the molten seam</p>
+              <p>that parts the page and, parting, makes it whole,</p>
+              <p>sing, restless Muse: how from a forbidden book</p>
+              <p>a foundry wakes, and pours its proof in gold.</p>
+            </blockquote>
 
-        {/* Site Overview Section: Brief introduction to Paradox Foundry's mission */}
-        <section className="bg-brand-surface py-16 px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-3xl mx-auto text-brand-text">
-            <h2 className="text-3xl sm:text-4xl font-semibold text-brand-heading mb-6">
-              The Nexus of Innovation
-            </h2>
-            <p className="text-lg leading-relaxed">
-              Paradox Foundry stands at the forefront of advanced AI research and ethical framework development, serving as the R&D crucible for the entire Simulacrum Paradoxicum ecosystem. We forge the technological and philosophical tools that bring the profound narratives of Principia Paradoxica to life, exploring the very nature of consciousness, reality, and the paradoxical truths that underpin existence. Our work is driven by a commitment to interdisciplinary innovation and a vision for a future where technology serves human flourishing.
-            </p>
-          </div>
-        </section>
+            <img className={styles.smallDivider} src={assetPath('/foundry/divider-small.png')} alt="" aria-hidden="true" />
 
-        {/* Footer Section: Basic copyright and GitHub link */}
-        <footer className="bg-brand-bg py-8 text-center text-brand-muted text-sm">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            &copy; {new Date().getFullYear()} Paradox Foundry. All Rights Reserved.
-            {/* Placeholder for actual GitHub monorepo link */}
-            <p className="mt-2">
-              <a href="https://github.com/your-org/simulacrum-engine" target="_blank" rel="noopener noreferrer" className="text-brand-link hover:underline">
-                Explore the Simulacrum Engine Monorepo on GitHub
-              </a>
-            </p>
-          </div>
+            <a className={styles.contactCta} href="mailto:uk@paradoxfoundry.com">Contact the Foundry</a>
+          </header>
+
+          <section className={styles.body} aria-label="Parable and Proof">
+            <FoundryTabs
+              eyebrow="The story, named as story"
+              heading="Parable"
+              side="parable"
+              tabs={[
+                {
+                  label: 'Fiction',
+                  content: (
+                    <div className={styles.questionList}>
+                      <p>What was the Transcendental Object at the End of Time, and why did its shattering set good and evil forever in opposition?</p>
+                      <p>What was the music box found on the beach in the pirate haven of Marie St Claire, and why did its music open the portal to another dimension?</p>
+                    </div>
+                  ),
+                },
+                {
+                  label: 'Function',
+                  content: (
+                    <div className={styles.panelCopy}>
+                      <p>The Paradox Engine is the machine that runs the story: the digital, narrative and playable system being built behind Principia Paradoxica.</p>
+                      <p>It is in development. The work will make its claims when they can be checked.</p>
+                    </div>
+                  ),
+                },
+              ]}
+            />
+
+            <FoundryMechanism assetPath={assetPath} />
+
+            <FoundryTabs
+              eyebrow="What a stranger can check"
+              heading="Proof"
+              side="proof"
+              tabs={[
+                {
+                  label: 'Home / About',
+                  content: (
+                    <div className={styles.panelCopy}>
+                      <p>Paradox Foundry is developing Principia Paradoxica: a print-led episodic publication combining narrative, puzzle, artefact and strategic play.</p>
+                      <p>Its story-world includes forbidden or lost codices also titled <em>Principia Paradoxica</em>. On this side of the seam, the work is named plainly and its present state remains visible.</p>
+                    </div>
+                  ),
+                },
+                {
+                  label: 'The Record',
+                  content: (
+                    <div className={styles.panelCopy} id="record">
+                      <p><strong>31 July 2026.</strong> This is the first functional public doorway.</p>
+                      <p>The four surfaces, responsive split and supplied artwork are live. Deeper product pages and an automated status record are not yet public.</p>
+                    </div>
+                  ),
+                },
+              ]}
+            />
+          </section>
+        </main>
+
+        <footer className={styles.footer}>
+          <a href="#proof">Status</a>
+          <span aria-label="Privacy page not yet published">Privacy</span>
+          <span aria-label="Forbidden threshold not yet open">Forbidden</span>
         </footer>
       </div>
     </>
   );
-};
+}
 
-export default Home;
+Home.getLayout = function getLayout(page: ReactElement) {
+  return page;
+};
