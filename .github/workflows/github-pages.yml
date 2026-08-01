@@ -46,7 +46,8 @@ jobs:
         run: |
           mkdir -p _site
           cp out/index.html out/404.html out/favicon.ico _site/
-          cp -R out/foundry _site/
+          mkdir -p _site/foundry
+          find out/foundry -maxdepth 1 -type f ! -name 'dev-reference-overlay.jpg' -exec cp {} _site/foundry/ \;
           for html in out/index.html out/404.html; do
             grep -oE '/paradox-foundry-site/_next/[^" ]+' "$html"
           done | sort -u | while read -r asset; do

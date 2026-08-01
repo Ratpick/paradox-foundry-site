@@ -2,12 +2,14 @@
 
 import Head from 'next/head';
 import { ReactElement } from 'react';
+import FoundryComparison from '../components/foundry/FoundryComparison';
 import FoundryMechanism from '../components/foundry/FoundryMechanism';
 import FoundryTabs from '../components/foundry/FoundryTabs';
 import styles from '../styles/FoundryHome.module.css';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const assetPath = (path: string) => `${basePath}${path}`;
+const isDevelopment = process.env.NODE_ENV === 'development';
 
 export default function Home() {
   return (
@@ -21,25 +23,34 @@ export default function Home() {
 
       <a className={styles.skipLink} href="#main-content">Skip to the main content</a>
 
-      <div
-        className={styles.page}
-        style={{ '--foundry-background': `url("${assetPath('/foundry/foundry-background.jpg')}")` } as React.CSSProperties}
-      >
-        <main id="main-content" className={styles.main}>
+      <div className={styles.page}>
+        <div className={styles.stage}>
+          <img
+            className={styles.canonicalBackground}
+            src={assetPath('/foundry/foundry-background-canonical.jpg')}
+            alt=""
+            aria-hidden="true"
+          />
+
+          <main id="main-content" className={styles.main}>
           <header className={styles.hero}>
-            <img className={styles.flask} src={assetPath('/foundry/foundry-flask.png')} alt="Paradox Foundry flask and gear emblem" />
+            <img className={`${styles.registerArtwork} ${styles.titleBackground}`} src={assetPath('/foundry/title-background-register.png')} alt="" aria-hidden="true" />
+            <img className={`${styles.registerArtwork} ${styles.flaskRegister}`} src={assetPath('/foundry/flask-register.png')} alt="" aria-hidden="true" />
+            <img className={styles.mobileFlask} src={assetPath('/foundry/foundry-flask.png')} alt="" aria-hidden="true" />
             <h1>Paradox<br />Foundry</h1>
 
-            <img className={styles.largeDivider} src={assetPath('/foundry/divider-large.png')} alt="" aria-hidden="true" />
+            <img className={`${styles.registerArtwork} ${styles.largeDividerRegister}`} src={assetPath('/foundry/divider-large-register.png')} alt="" aria-hidden="true" />
+            <img className={styles.mobileDivider} src={assetPath('/foundry/divider-large.png')} alt="" aria-hidden="true" />
 
             <blockquote className={styles.poem}>
-              <p>Of paradox, and of the molten seam</p>
-              <p>that parts the page and, parting, makes it whole,</p>
-              <p>sing, restless Muse: how from a forbidden book</p>
-              <p>a foundry wakes, and pours its proof in gold.</p>
+              <p>A complement within thee, happier far,</p>
+              <p>shall bloom amidst the wreckage of the rocks,</p>
+              <p>its own place, and in itself, can make a paradise of heav’n,</p>
+              <p>and thereby a heav’n born of paradox.</p>
             </blockquote>
 
-            <img className={styles.smallDivider} src={assetPath('/foundry/divider-small.png')} alt="" aria-hidden="true" />
+            <img className={`${styles.registerArtwork} ${styles.smallDividerRegister}`} src={assetPath('/foundry/divider-small-register.png')} alt="" aria-hidden="true" />
+            <img className={`${styles.mobileDivider} ${styles.mobileDividerSmall}`} src={assetPath('/foundry/divider-small.png')} alt="" aria-hidden="true" />
 
             <a className={styles.contactCta} href="mailto:uk@paradoxfoundry.com">Contact the Foundry</a>
           </header>
@@ -99,13 +110,18 @@ export default function Home() {
               ]}
             />
           </section>
-        </main>
+          </main>
 
-        <footer className={styles.footer}>
-          <a href="#proof">Status</a>
-          <span aria-label="Privacy page not yet published">Privacy</span>
-          <span aria-label="Forbidden threshold not yet open">Forbidden</span>
-        </footer>
+          <footer className={styles.footer}>
+            <a href="#proof">Status</a>
+            <span aria-label="Privacy page not yet published">Privacy</span>
+            <span aria-label="Forbidden threshold not yet open">Forbidden</span>
+          </footer>
+
+          {isDevelopment && (
+            <FoundryComparison referenceSrc={assetPath('/foundry/dev-reference-overlay.jpg')} />
+          )}
+        </div>
       </div>
     </>
   );

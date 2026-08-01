@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "canonicalCanvas": {
+    "width": 3508,
+    "height": 6000,
+    "aspectRatio": "3508 / 6000"
+  },
+  "coordinateConvention": "Top-left origin; alpha bounds are [x, y, x2, y2] with x2 and y2 exclusive.",
+  "assets": [
+    {
+      "id": "background",
+      "source": "Foundry_Bak_2026_31_07.png",
+      "publicAsset": "foundry-background-canonical.jpg",
+      "sourceDimensions": [3508, 6000],
+      "alphaBounds": [0, 0, 3508, 6000],
+      "canonicalRect": { "x": 0, "y": 0, "width": 3508, "height": 6000 },
+      "centre": { "x": 1754, "y": 3000 },
+      "transformOrigin": "50% 50%",
+      "authority": "full-register"
+    },
+    {
+      "id": "title-background",
+      "source": "Foundry_Title_Bak_2026_31_07.png",
+      "publicAsset": "title-background-register.png",
+      "sourceDimensions": [3508, 6000],
+      "alphaBounds": [53, 39, 3460, 910],
+      "canonicalRect": { "x": 53, "y": 39, "width": 3407, "height": 871 },
+      "centre": { "x": 1756.5, "y": 474.5 },
+      "transformOrigin": "50% 50%",
+      "authority": "full-register"
+    },
+    {
+      "id": "title-and-flask-composite-register",
+      "source": "Foundry_Title_Flask.png",
+      "publicAsset": null,
+      "sourceDimensions": [3508, 6000],
+      "alphaBounds": [53, 39, 3460, 910],
+      "canonicalRect": { "x": 53, "y": 39, "width": 3407, "height": 871 },
+      "centre": { "x": 1756.5, "y": 474.5 },
+      "transformOrigin": "50% 50%",
+      "authority": "full-register-registration-source"
+    },
+    {
+      "id": "flask",
+      "source": "Foundry_Flask_Page_2026_31_07.png",
+      "publicAsset": "flask-register.png",
+      "sourceDimensions": [3508, 6000],
+      "alphaBounds": [123, 115, 876, 864],
+      "canonicalRect": { "x": 123, "y": 115, "width": 753, "height": 749 },
+      "centre": { "x": 499.5, "y": 489.5 },
+      "transformOrigin": "50% 50%",
+      "authority": "full-register"
+    },
+    {
+      "id": "divider-large",
+      "source": "Para_Div_Lg_Pge_2026_31_07.png",
+      "publicAsset": "divider-large-register.png",
+      "sourceDimensions": [3508, 6000],
+      "alphaBounds": [882, 879, 2644, 1010],
+      "canonicalRect": { "x": 882, "y": 879, "width": 1762, "height": 131 },
+      "centre": { "x": 1763, "y": 944.5 },
+      "transformOrigin": "50% 50%",
+      "authority": "full-register"
+    },
+    {
+      "id": "divider-small",
+      "source": "Para_Div_Sm_Page_2026_31_07.png",
+      "publicAsset": "divider-small-register.png",
+      "sourceDimensions": [3508, 6000],
+      "alphaBounds": [1235, 1513, 2247, 1609],
+      "canonicalRect": { "x": 1235, "y": 1513, "width": 1012, "height": 96 },
+      "centre": { "x": 1741, "y": 1561 },
+      "transformOrigin": "50% 50%",
+      "authority": "full-register"
+    },
+    {
+      "id": "outer-cog",
+      "source": "Foundry_Outer_Gear_2026_31_07.png",
+      "publicAsset": "gear-outer.png",
+      "sourceDimensions": [1331, 1307],
+      "alphaBounds": [0, 0, 1331, 1307],
+      "canonicalRect": { "x": 1110, "y": 3530, "width": 1331, "height": 1307 },
+      "centre": { "x": 1775.5, "y": 4183.5 },
+      "transformOrigin": "50% 50%",
+      "authority": "pixel-matched-to-flattened-reference"
+    },
+    {
+      "id": "inner-mechanism",
+      "source": "Foundry_Gear_Inner_2026_31_07.png",
+      "publicAsset": "gear-inner.png",
+      "sourceDimensions": [812, 812],
+      "alphaBounds": [0, 0, 812, 812],
+      "canonicalRect": { "x": 1368, "y": 3799, "width": 812, "height": 812 },
+      "centre": { "x": 1774, "y": 4205 },
+      "transformOrigin": "50% 50%",
+      "authority": "PSD-layer-register"
+    },
+    {
+      "id": "principia-book",
+      "source": "Foundry_Book_Cropped_2026_31_07.png",
+      "publicAsset": "principia-book.png",
+      "sourceDimensions": [1378, 1154],
+      "alphaBounds": [11, 0, 1368, 1154],
+      "canonicalRect": { "x": 1083, "y": 3668, "width": 1378, "height": 1154 },
+      "visibleCanonicalBounds": [1094, 3668, 2451, 4822],
+      "centre": { "x": 1772, "y": 4245 },
+      "transformOrigin": "50% 50%",
+      "authority": "PSD-layer-register-and-full-register-alpha-bounds"
+    },
+    {
+      "id": "principia-book-full-register",
+      "source": "Foundry_Book_Full_2026_31_07.png",
+      "publicAsset": null,
+      "sourceDimensions": [3508, 6000],
+      "alphaBounds": [1094, 3668, 2451, 4821],
+      "canonicalRect": { "x": 1094, "y": 3668, "width": 1357, "height": 1153 },
+      "centre": { "x": 1772.5, "y": 4244.5 },
+      "transformOrigin": "50% 50%",
+      "authority": "full-register-registration-source"
+    }
+  ],
+  "nativeOverlayRegions": [
+    {
+      "id": "title",
+      "canonicalRect": { "x": 922, "y": 116, "width": 2346, "height": 722 },
+      "authority": "PSD-layer-register"
+    },
+    {
+      "id": "miltonic-text",
+      "canonicalRect": { "x": 501, "y": 1028, "width": 2591, "height": 399 },
+      "authority": "PSD-layer-register"
+    },
+    {
+      "id": "parable-panel",
+      "canonicalRect": { "x": 120, "y": 3290, "width": 930, "height": 1460 },
+      "authority": "implementation-overlay-not-present-in-PSD"
+    },
+    {
+      "id": "proof-panel",
+      "canonicalRect": { "x": 2458, "y": 3290, "width": 930, "height": 1460 },
+      "authority": "implementation-overlay-not-present-in-PSD"
+    }
+  ]
+}
