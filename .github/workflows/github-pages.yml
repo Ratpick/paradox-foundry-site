@@ -1,4 +1,4 @@
-name: Publish Paradox Foundry doorway
+name: Publish Paradox Foundry index
 
 on:
   push:
@@ -25,44 +25,22 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Build for the GitHub Pages subpath
-        env:
-          NEXT_PUBLIC_BASE_PATH: /paradox-foundry-site
-        run: npm run build
-
-      - name: Prepare the approved public surface
+      - name: Prepare approved public files
         run: |
-          mkdir -p _site
-          cp out/index.html out/404.html out/favicon.ico _site/
-          mkdir -p _site/foundry
-          find out/foundry -maxdepth 1 -type f ! -name 'dev-reference-overlay.jpg' -exec cp {} _site/foundry/ \;
-          for html in out/index.html out/404.html; do
-            grep -oE '/paradox-foundry-site/_next/[^" ]+' "$html"
-          done | sort -u | while read -r asset; do
-            relative="${asset#/paradox-foundry-site/}"
-            mkdir -p "_site/$(dirname "$relative")"
-            cp "out/$relative" "_site/$relative"
-          done
-          touch _site/.nojekyll
+          mkdir -p _site/assets/css _site/assets/js _site/assets/img
+          cp paradox-foundry/index.html _site/
+          cp paradox-foundry/contact.html _site/
+          cp paradox-foundry/assets/css/site.css _site/assets/css/
+          cp paradox-foundry/assets/js/synth.js _site/assets/js/
+          cp paradox-foundry/assets/img/foundry-banner.png _site/assets/img/
+          cp paradox-foundry/assets/img/principia-mark.png _site/assets/img/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
-      - name: Upload approved public surface
+      - name: Upload approved public files
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
